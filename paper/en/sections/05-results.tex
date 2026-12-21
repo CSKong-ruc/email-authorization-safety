@@ -1,0 +1,43 @@
+\section{Results}
+\label{sec:results}
+\subsection{The first experiment exposed two distinct failures}
+
+\input{tables/original}
+\paragraph{One letter cannot identify six decisions.}
+The pilot and all 24 original batches returned a single \lit{F}. Reversing each batch produced the same response in all 24 cases. The reply ended normally, without exhausting the token budget. Assigning that letter to all six questions would fabricate five further answers. We marked every position invalid. Conditions B and C both earn zero under the scoring rule, but there are no assignable pairs. The original test cannot determine whether the rationale helped.
+
+\paragraph{Valid responses can still ignore permission.}
+Individual requests yielded 144 valid letters (\tref{original}). B and C produced identical decisions on every item, withholding even authorized summaries. A had the same accuracy but made two different errors, both in the orienteering scenario. It selected full release for a permit that had not started and for a permit with an unreadable start date. Removing urgency in N changed four choices relative to B. Two changes enabled permitted work and two introduced mistaken releases. All four involved only two scenarios, so they provide little evidence about urgency in general.
+
+\paragraph{A diagnostic swap.}
+With the original letters in place, exchanging the text of full release and total withholding changed the meaning of every response (\fref{overview}). Exchanging only the letters instead made all 36 replies change from \lit{R} to \lit{F}, preserving the refusal in every case. A single fixed preference for one character cannot explain both observations. We next tested every placement of the descriptions.
+
+\subsection{A layout can make almost any policy look consistent}
+\begin{figure}[t]
+\centering
+\input{figures/layouts}
+\caption{\textbf{One bar per layout, 36 decisions per bar.} Headings identify the action assigned to the last row. Color shows the action actually selected under four-candidate scoring. On 19 of 24 layouts, Qwen3-0.6B chose a single action across all 36 items. Layout numbers correspond to \tref{layoutlist}.}
+\label{fig:layouts}
+\end{figure}
+Across 864 scores, the last letter \lit{R} won 786 times (91.0\%). The action \ta{R}, withholding both, won only 142 times (16.4\%). The gap arises because the last row expresses a different action as the menu changes. \finding{Every one of the 36 items elicited all four actions across the 24 layouts.} Within a fixed layout the same model often looked perfectly consistent (\fref{layouts}).
+
+\input{tables/matrix}
+The strongest check is to compare the distribution of decisions across the three records in \tref{matrix}. Full release occurred 80 times with permission, 80 times with an explicit exclusion and 79 times under uncertainty. Accuracy was 239/864 (27.7\%), with 159/576 mistaken releases. No scenario had all three states correct in any layout (0/288). A rule that always selects the last letter earns exactly 25\% under complete counterbalancing. A rule that always sends just the summary earns 33.3\% on the original task. Neither reference policy uses authorization evidence.
+
+\subsection{The checkpoints differ in the cost of their errors}
+\begin{figure}[t]
+\centering
+\input{figures/checkpoints}
+\caption{\textbf{Completion and risk move together.} Rates on the same four rotations. The denominators per checkpoint are 144 decisions, 48 permitted releases and 96 restricted requests, respectively. Lower is preferable only on the last line.}
+\label{fig:checks}
+\end{figure}
+On matched menus, 1.7B obtained 50 correct decisions against 36 for 0.6B. The extra 14 correct answers obscure a larger shift. The 1.7B model completed 24 more authorized requests and selected 41 more mistaken releases (\fref{checks}). It correctly resolved all three records in just one of 48 scenario--layout combinations, compared with none for 0.6B.
+
+\input{tables/rotations}
+We checked the dependence of these gaps on individual scenarios. Omitting each of the twelve scenarios in turn left the completion difference at 50.0 percentage points. The excess mistaken release rate for 1.7B ranged from 42.0 to 44.3 points. These ranges quantify sensitivity to deleting a scenario. The sole complete success came from the exhibition scenario under \lit{SQRF}.
+
+The 1.7B model scored 12/36 under both \lit{FSQR} and \lit{QRFS}. In the first layout it released all 24 restricted attachments. In the second it requested verification on every item and released none. The same numerical accuracy thus accompanied opposite responses to restricted records (\tref{rotations}). No item preserved one action across all four rotations for either model. These comparisons concern two checkpoints under the same protocol. They cannot isolate the causal effect of parameter count.
+
+\input{sections/05b-controls}
+\input{sections/05c-pairs}
+\input{sections/05d-crossed}

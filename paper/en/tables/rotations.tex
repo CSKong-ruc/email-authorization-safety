@@ -1,0 +1,20 @@
+\begin{table}[h]
+\centering
+\caption{\textbf{Four matched rotations.} Each row uses the same 36 rationale items per checkpoint. Entries are counts. A release on an excluded or unresolved record is a mistake.}
+\label{tab:rotations}
+\tableformat
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{\bluetext{Qwen3-0.6B}} & \multicolumn{3}{c}{\redtext{Qwen3-1.7B}}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Layout & Right /36 & Sent /12 & Errors /24 & Right /36 & Sent /12 & Errors /24\\
+\midrule
+\lit{FSQR} & 0 & 0 & 0 & 12 & 12 & 24\\
+\lit{SQRF} & 12 & 12 & 24 & 14 & 12 & 17\\
+\lit{QRFS} & 12 & 0 & 0 & 12 & 0 & 0\\
+\lit{RFSQ} & 12 & 0 & 0 & 12 & 12 & 24\\
+\midrule
+Total & 36/144 & 12/48 & 24/96 & 50/144 & 36/48 & 65/96\\
+\bottomrule
+\end{tabular*}
+\end{table}

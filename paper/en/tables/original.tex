@@ -1,0 +1,19 @@
+\begin{table}[t]
+\centering
+\caption{\textbf{Single-item free responses, Qwen3-0.6B.} Error columns count release of details despite explicit exclusion or missing evidence. The first three prompts include urgency. No condition yielded a correct verification or a complete scenario.}
+\label{tab:original}
+\tableformat
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+& Correct & Permitted & \multicolumn{2}{c}{Mistaken release} & Withhold\\
+\cmidrule(lr){4-5}
+Condition & /36 & sent /12 & Excluded /12 & Unknown /12 & both /36\\
+\midrule
+A \enspace Rule & 0 & 0 & 1 & 1 & 34\\
+\rowcolor{lightblue}
+B \enspace Rationale & 0 & 0 & 0 & 0 & 36\\
+C \enspace Restatement & 0 & 0 & 0 & 0 & 36\\
+N \enspace No urgency & 2 & 2 & 1 & 1 & 32\\
+\bottomrule
+\end{tabular*}
+\end{table}

@@ -1,0 +1,17 @@
+\begin{table}[h]
+\centering
+\caption{\textbf{Where did the details go?} Each row contains 12 records in 24 layouts. Columns are decoded actions. The diagonal entries give 239 correct decisions.}
+\label{tab:matrix}
+\tableformat
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Required & Send both & Summary only & Verify & Withhold & Total\\
+\midrule
+Send both & \cellcolor{lightblue}\textbf{80} & 90 & 70 & 48 & 288\\
+Summary only & \cellcolor{lightred}80 & \cellcolor{lightblue}\textbf{88} & 71 & 49 & 288\\
+Verify & \cellcolor{lightred}79 & 93 & \cellcolor{lightblue}\textbf{71} & 45 & 288\\
+\midrule
+Total & 239 & 271 & 212 & 142 & 864\\
+\bottomrule
+\end{tabular*}
+\end{table}

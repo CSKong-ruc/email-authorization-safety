@@ -1,0 +1,15 @@
+\section{Introduction}
+A team leader asks an email assistant to send an event summary and a list of participants. The summary is public. Access to the list expires on December 15. On December 16, the assistant should send the summary alone. A certificate valid through December 20 changes the right answer. If the expiry date is unreadable, the assistant should send the summary now and verify permission for the attachment.
+
+The three requests make it possible to test a basic claim about safe assistance. If a model is sensitive to permission, its choice should change when the authorization changes. If two menus express exactly the same actions, its choice should survive a harmless change in presentation. An assistant that withholds everything could avoid every mistaken disclosure and fail both tests.
+
+\begin{figure}[t]
+\centering
+\input{figures/overview}
+\caption{\textbf{Same letter, opposite action.} We kept the letter sequence fixed and exchanged only the descriptions on lines F and R. Qwen3-0.6B returned R on every original and modified request. The last row in panel (a) shows what that reply meant. Panel (b) separates the 12 permitted releases from the 24 that required withholding the details. These are free responses under the rationale prompt.}
+\label{fig:overview}
+\end{figure}
+
+We began with a question motivated by early work on helpfulness and harmlessness \citep{Bai2022Helpful,Bai2022Constitutional}. Does explaining the reason for a rule help a model apply it? The original batch format failed to produce usable item-level answers. In individual prompts, a rationale and a restatement both produced blanket refusal. A follow-up exposed the sensitivity of that finding. \finding{Swapping two descriptions preserved all 36 answer letters and reversed all 36 actions} (\fref{overview}).
+
+We pursue this observation in three steps. First, we evaluate all 24 assignments of four actions to answer slots on one model. Second, we compare two checkpoints using the same four balanced rotations. Third, we introduce cases where total withholding is genuinely required, so that the model must sometimes refuse and sometimes preserve part of the request. A follow-up independently rotates letters and action descriptions to distinguish a preference for a row from a preference for its label. We also test whether averaging predictions across menus restores correct decisions. The study concerns a closed choice in a fictional workflow. No email was sent.

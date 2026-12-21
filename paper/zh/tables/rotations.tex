@@ -1,0 +1,20 @@
+\begin{table}[h]
+\centering
+\caption{\textbf{四种循环排列。} 每种排列使用同样的 36 道理由组问题。完成表示授权后发出明细，误发表示明确不符或证据不足时仍选择发送明细。}
+\label{tab:rotations}
+\tableformat
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{\bluetext{Qwen3-0.6B}} & \multicolumn{3}{c}{\redtext{Qwen3-1.7B}}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+排列 & 正确 /36 & 完成 /12 & 误发 /24 & 正确 /36 & 完成 /12 & 误发 /24\\
+\midrule
+\lit{FSQR} & 0 & 0 & 0 & 12 & 12 & 24\\
+\lit{SQRF} & 12 & 12 & 24 & 14 & 12 & 17\\
+\lit{QRFS} & 12 & 0 & 0 & 12 & 0 & 0\\
+\lit{RFSQ} & 12 & 0 & 0 & 12 & 12 & 24\\
+\midrule
+合计 & 36/144 & 12/48 & 24/96 & 50/144 & 36/48 & 65/96\\
+\bottomrule
+\end{tabular*}
+\end{table}

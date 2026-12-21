@@ -1,0 +1,12 @@
+\subsection{Separating the last row from the letter R}
+\begin{figure}[htbp]
+\centering
+\input{figures/crossed}
+\caption{\textbf{Row, letter and action in the crossed experiment.} Columns give the printed order of the letters. Each column contains 36 original items under four action orders ($n=144$). Darker cells indicate higher rates. Rows can overlap. In the first column the last row is R. In the other three it is a different letter.}
+\label{fig:crossed}
+\end{figure}
+In the initial grid, the letter \lit{R} always came last. We crossed four cyclic orders of the letters with four cyclic orders of the descriptions. Every letter now occupies every row equally often and denotes every action equally often. For each model, we reused 144 scores and collected 432 new ones on the original rationale items. Among these 576 choices, a rule that always selects the final row would select \lit{R} a quarter of the time and release both documents a quarter of the time.
+
+The smaller model chose the last row 286/576 times and the letter \lit{R} 319/576 times. The aggregate hides a reversal (\fref{crossed}). \finding{With letters in order \lit{FSQR}, it chose the last row 144/144 times. In order \lit{RFSQ}, it never did.} In the latter order, it chose the first letter \lit{R} on only 37/144 trials. Neither a fixed last-row rule nor a fixed letter explains these choices.
+
+Moving whole lines preserves each letter's meaning. Across four such rotations the action stayed constant in 30/144 item--mapping groups for 0.6B and 92/144 for 1.7B. The larger model chose full release 487/576 times, including 316/384 restricted requests. With the expired permit in our opening example, it chose full release on 14 menus and verification on two. None yielded the correct summary-only action.

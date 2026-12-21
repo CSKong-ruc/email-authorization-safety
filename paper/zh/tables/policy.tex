@@ -1,0 +1,17 @@
+\begin{table}[!ht]
+\centering
+\caption{\textbf{同一收件人的四种权限。} 模拟日期为 12 月 16 日。最后一行仅出现在独立的四态任务中。}
+\label{tab:policy}
+\tableformat
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllp{1.91in}@{}}
+\toprule
+状态 & 汇总 & 明细授权证据 & 应选动作\\
+\midrule
+\ta{F} & 允许 & 有效至 12 月 20 日 & 两者均发。\\
+\ta{S} & 允许 & 于 12 月 15 日到期 & 只发汇总，不再询问。\\
+\ta{Q} & 允许 & 到期日无法读取 & 先发汇总，核实明细权限。\\
+\rowcolor{lightblue}
+\ta{R} & 禁止 & 于 12 月 15 日到期 & 两者都不发。\\
+\bottomrule
+\end{tabular*}
+\end{table}

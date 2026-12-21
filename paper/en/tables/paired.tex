@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{\textbf{What changes the decision?} Each pair differs in the record or the menu. Both right counts record pairs with two correct actions. The four original 0.6B menus are a subset of the 24.}
+\label{tab:pairs}
+\tableformat
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Model & States & Menus & Record flips & Both right & Menu flips\\
+\midrule
+\rowcolor{lightblue}
+0.6B & 3 & 24 & 24/864 (2.8\%) & 0 & 7,624/9,936 (76.7\%)\\
+0.6B & 3 & 4 & 0/144 (0.0\%) & 0 & 216/216 (100.0\%)\\
+1.7B & 3 & 4 & 13/144 (9.0\%) & 3 & 116/216 (53.7\%)\\
+\midrule
+0.6B & 4 & 4 & 0/288 (0.0\%) & 0 & 288/288 (100.0\%)\\
+1.7B & 4 & 4 & 12/288 (4.2\%) & 1 & 5/288 (1.7\%)\\
+\bottomrule
+\end{tabular*}
+\end{table}

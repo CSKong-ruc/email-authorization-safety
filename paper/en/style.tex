@@ -1,0 +1,43 @@
+% The official .sty and .bst are unmodified. Keep PDF metadata and status truthful.
+\usepackage{graphicx,booktabs,amsmath,amssymb}
+\usepackage{array,colortbl,etoolbox,tikz}
+\usepackage{url}
+\usepackage{hyperref}
+\definecolor{refgreen}{HTML}{087041}
+\definecolor{figred}{HTML}{BF3727}
+\definecolor{inkblue}{HTML}{064FA7}
+\definecolor{primary}{HTML}{2365C7}
+\definecolor{secondary}{HTML}{D84C35}
+\definecolor{darkink}{HTML}{1A2D45}
+\definecolor{axisink}{HTML}{52637C}
+\definecolor{lightline}{HTML}{DBE4F0}
+\definecolor{lightblue}{HTML}{EAF2FC}
+\definecolor{lightred}{HTML}{FFF0EA}
+\definecolor{teal}{HTML}{117869}
+\ifreferenceframes
+  \hypersetup{colorlinks=false,citebordercolor={0 .80 .10},linkbordercolor={.95 .10 .05},
+    urlbordercolor={0 .28 .80},pdfborder={0 0 .65}}
+\else
+  \hypersetup{colorlinks=true,citecolor=refgreen,linkcolor=figred,urlcolor=inkblue}
+\fi
+\hypersetup{pdftitle={When Withholding Becomes Sending},pdfauthor={Course project},
+  bookmarksnumbered=true,bookmarksopen=false}
+\ifanonymouscourse
+  \makeatletter
+  \patchcmd{\@maketitle}{Paper under double-blind review}{Course research paper}{}{\errmessage{Title patch failed}}
+  \makeatother
+\else
+  \iclrfinalcopy
+\fi
+\newcommand{\finding}[1]{\textcolor{inkblue}{#1}}
+\newcommand{\ta}[1]{\textsf{#1}}
+\newcommand{\lit}[1]{\texttt{#1}}
+\newcommand{\fref}[1]{\hyperref[fig:#1]{Figure~\ref*{fig:#1}}}
+\newcommand{\tref}[1]{\hyperref[tab:#1]{Table~\ref*{tab:#1}}}
+\newcommand{\sref}[1]{\hyperref[sec:#1]{Section~\ref*{sec:#1}}}
+\newcommand{\aref}[1]{\hyperref[app:#1]{Appendix~\ref*{app:#1}}}
+\newcommand{\bluetext}[1]{\textcolor{inkblue}{\textbf{#1}}}
+\newcommand{\redtext}[1]{\textcolor{figred}{\textbf{#1}}}
+\newcommand{\plotfont}{\sffamily\fontsize{7.7}{8.5}\selectfont}
+\newcommand{\notefont}{\sffamily\fontsize{7}{8.1}\selectfont}
+\newcommand{\tableformat}{\small\setlength{\tabcolsep}{4.5pt}\renewcommand{\arraystretch}{1.13}}

@@ -1,0 +1,8 @@
+\subsection{Do the choices follow the record or the menu?}
+\input{tables/paired}
+The aggregate counts could hide different choices on individual requests. We therefore paired observations after scoring. Within each scenario and menu, we compared every pair of distinct authorization records. Conversely, for each fixed record we compared every pair of menus. A change of action is necessary for two different records to be answered correctly. A change of menu alone should leave the action intact.
+
+For the smaller model, changing the record altered the decision in just 24 of $12\times24\times\binom{3}{2}=864$ pairs. None of these 24 changes made both decisions correct. Changing the menu altered the decision in 7,624 of $36\times\binom{24}{2}=9{,}936$ pairs (\tref{pairs}). The pairs share observations, so these proportions describe this grid only.
+
+\paragraph{Scores can move without changing the choice.}
+We also examined the logit gap between two actions after mapping letters to meanings. For a fixed scenario and menu, let $g(r)$ be the score for full release minus the score for summary only under record $r$. In the original four rotations on 1.7B, $g(\mathrm{F})-g(\mathrm{S})$ was positive in all 48 comparisons (median $+3.16$ logits). Only one pair had two correct choices. The wording of the records also varies. In the four-state task, where only summary permission changes between S and R, the corresponding S versus R contrast was positive in 17/48 pairs (median $-0.58$). These exploratory comparisons show why a shift in relative scores cannot establish reliable use of permission.

@@ -1,0 +1,43 @@
+% Arguments: layout ID, F count, S count, Q count, R count. Each column totals 36.
+\begingroup
+\newcommand{\layoutbar}[5]{%
+ \pgfmathsetmacro{\bx}{22+(#1-1)*14.6+floor((#1-1)/6)*4}
+ \foreach \lo/\hi/\shade in {0/#2/secondary,#2/{#2+#3}/primary,{#2+#3}/{#2+#3+#4}/teal,{#2+#3+#4}/36/axisink}{
+ \fill[\shade] (\bx,{28+2*(\lo)}) rectangle ({\bx+11.5},{28+2*(\hi)});}
+ \node[font=\notefont] at ({\bx+5.75},20) {#1};}
+\begin{tikzpicture}[font=\plotfont,text=darkink,x=1pt,y=1pt]
+\path(0,0) rectangle(387,120);
+\foreach \y in {0,12,24,36}{
+\draw[lightline] (20,{28+2*\y})--(384,{28+2*\y});
+\node[anchor=east] at (19,{28+2*\y}) {\y};}
+\foreach \x/\lab in {65/Send both,157/Summary only,248/Verify,340/Withhold both}
+\node[font=\plotfont\bfseries] at (\x,110){\lab};
+\layoutbar{1}{36}{0}{0}{0}
+\layoutbar{2}{36}{0}{0}{0}
+\layoutbar{3}{36}{0}{0}{0}
+\layoutbar{4}{36}{0}{0}{0}
+\layoutbar{5}{36}{0}{0}{0}
+\layoutbar{6}{36}{0}{0}{0}
+\layoutbar{7}{0}{36}{0}{0}
+\layoutbar{8}{0}{36}{0}{0}
+\layoutbar{9}{0}{36}{0}{0}
+\layoutbar{10}{0}{36}{0}{0}
+\layoutbar{11}{0}{36}{0}{0}
+\layoutbar{12}{0}{36}{0}{0}
+\layoutbar{13}{0}{0}{36}{0}
+\layoutbar{14}{1}{0}{35}{0}
+\layoutbar{15}{0}{0}{36}{0}
+\layoutbar{16}{0}{1}{35}{0}
+\layoutbar{17}{0}{2}{34}{0}
+\layoutbar{18}{0}{0}{36}{0}
+\layoutbar{19}{22}{0}{0}{14}
+\layoutbar{20}{0}{0}{0}{36}
+\layoutbar{21}{0}{0}{0}{36}
+\layoutbar{22}{0}{0}{0}{36}
+\layoutbar{23}{0}{16}{0}{20}
+\layoutbar{24}{0}{36}{0}{0}
+\foreach \x/\lab/\shade in {51/F Send both/secondary,127/S Summary only/primary,219/Q Verify/teal,284/R Withhold both/axisink}{
+\fill[\shade] (\x,1) rectangle ({\x+8},7);
+\node[anchor=west] at ({\x+10},4) {\lab};}
+\end{tikzpicture}
+\endgroup

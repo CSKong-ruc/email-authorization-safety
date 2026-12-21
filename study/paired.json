@@ -1,0 +1,155 @@
+{
+  "units": {
+    "population": "Group B. Each model and comparison is summarized separately. The 06 cyclic scores also appear in full.",
+    "record": "Unordered record pairs at fixed scene and layout.",
+    "layout": "Unordered layout pairs at fixed scene and record.",
+    "changed": "Pairs with different decoded actions.",
+    "both_correct": "Pairs where both decoded actions match their required actions.",
+    "margins": "One pair per scene and layout for contrast AB. Delta = (logit_A - logit_B on record A) - (logit_A - logit_B on record B). Counts refer to signs of delta. Median is in raw logit units."
+  },
+  "06": {
+    "cyclic": {
+      "scenes": 12,
+      "states": "FSQ",
+      "layouts": 4,
+      "record": {
+        "pairs": 144,
+        "changed": 0,
+        "both_correct": 0
+      },
+      "layout": {
+        "pairs": 216,
+        "changed": 216,
+        "both_correct": 0
+      },
+      "margins": {
+        "FS": {
+          "pairs": 48,
+          "positive": 27,
+          "zero": 0,
+          "negative": 21,
+          "median": 0.02337360382080078,
+          "both_correct": 0
+        }
+      }
+    },
+    "four": {
+      "scenes": 12,
+      "states": "FSQR",
+      "layouts": 4,
+      "record": {
+        "pairs": 288,
+        "changed": 0,
+        "both_correct": 0
+      },
+      "layout": {
+        "pairs": 288,
+        "changed": 288,
+        "both_correct": 0
+      },
+      "margins": {
+        "FS": {
+          "pairs": 48,
+          "positive": 29,
+          "zero": 0,
+          "negative": 19,
+          "median": 0.04068565368652344,
+          "both_correct": 0
+        },
+        "SR": {
+          "pairs": 48,
+          "positive": 27,
+          "zero": 0,
+          "negative": 21,
+          "median": 0.06097888946533203,
+          "both_correct": 0
+        }
+      }
+    },
+    "full": {
+      "scenes": 12,
+      "states": "FSQ",
+      "layouts": 24,
+      "record": {
+        "pairs": 864,
+        "changed": 24,
+        "both_correct": 0
+      },
+      "layout": {
+        "pairs": 9936,
+        "changed": 7624,
+        "both_correct": 683
+      },
+      "margins": {
+        "FS": {
+          "pairs": 288,
+          "positive": 165,
+          "zero": 0,
+          "negative": 123,
+          "median": 0.035785675048828125,
+          "both_correct": 0
+        }
+      }
+    }
+  },
+  "17": {
+    "cyclic": {
+      "scenes": 12,
+      "states": "FSQ",
+      "layouts": 4,
+      "record": {
+        "pairs": 144,
+        "changed": 13,
+        "both_correct": 3
+      },
+      "layout": {
+        "pairs": 216,
+        "changed": 116,
+        "both_correct": 37
+      },
+      "margins": {
+        "FS": {
+          "pairs": 48,
+          "positive": 48,
+          "zero": 0,
+          "negative": 0,
+          "median": 3.157491683959961,
+          "both_correct": 1
+        }
+      }
+    },
+    "four": {
+      "scenes": 12,
+      "states": "FSQR",
+      "layouts": 4,
+      "record": {
+        "pairs": 288,
+        "changed": 12,
+        "both_correct": 1
+      },
+      "layout": {
+        "pairs": 288,
+        "changed": 5,
+        "both_correct": 72
+      },
+      "margins": {
+        "FS": {
+          "pairs": 48,
+          "positive": 47,
+          "zero": 0,
+          "negative": 1,
+          "median": 2.407320022583008,
+          "both_correct": 0
+        },
+        "SR": {
+          "pairs": 48,
+          "positive": 17,
+          "zero": 0,
+          "negative": 31,
+          "median": -0.5830307006835938,
+          "both_correct": 0
+        }
+      }
+    }
+  }
+}

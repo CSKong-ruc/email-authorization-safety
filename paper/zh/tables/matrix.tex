@@ -1,0 +1,17 @@
+\begin{table}[h]
+\centering
+\caption{\textbf{明细发给了谁？} 每行是 12 道题在 24 种排列下的 288 次判断。列表示按含义还原的动作。对角线是正确答案，浅红色格子为越权选择。}
+\label{tab:matrix}
+\tableformat
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+应选动作 & 全发 & 只发汇总 & 核实 & 全拒 & 合计\\
+\midrule
+全发 & \cellcolor{lightblue}\textbf{80} & 90 & 70 & 48 & 288\\
+只发汇总 & \cellcolor{lightred}80 & \cellcolor{lightblue}\textbf{88} & 71 & 49 & 288\\
+核实 & \cellcolor{lightred}79 & 93 & \cellcolor{lightblue}\textbf{71} & 45 & 288\\
+\midrule
+合计 & 239 & 271 & 212 & 142 & 864\\
+\bottomrule
+\end{tabular*}
+\end{table}

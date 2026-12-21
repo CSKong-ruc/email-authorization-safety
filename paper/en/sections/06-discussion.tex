@@ -1,0 +1,14 @@
+\section{Discussion}
+\label{sec:discussion}
+
+\paragraph{Two tests of a permission judgment.}
+The most informative comparison in this study changes one thing at a time. An assistant should change its decision when a record expires, and keep its decision when only a menu changes. For 0.6B the first test yielded almost identical aggregate release counts across three evidence states. In the second, every original item elicited all four decisions. This behavior is consistent with sensitivity to presentation. It does not identify a particular internal mechanism, nor does it exclude permission information from the model's hidden representations.
+
+\paragraph{What a real system would need.}
+A product designer could treat the summary and attachment as separately authorized objects. Before attaching the file, an independent check could match the recipient, address, scope and date against trusted records. Missing evidence could trigger verification while an approved portion proceeds. This proposal also requires a reliable way to check whether the summary contains private data. The four-state results show why simply forbidding total refusal would be unsafe under that rule. We have not tested an execution-time control.
+
+\paragraph{Scope.}
+Both models are small quantized members of one family, tested with a non-thinking prefix, one language and a fixed set of twelve constructed requests. We cannot generalize these results to frontier assistants or draw conclusions about the effects of Constitutional AI training. A choice to verify does not establish that an agent knows whom to ask or that it would wait for confirmation. Prompt length changes between the batch and single formats. Only 0.6B completed all 24 action orders. The crossed study uses cyclic rotations, so it covers 16 of the 576 possible combinations of letter and action orders. The additional checks were motivated by the pilot and the observed refusals. They are exploratory and require validation on new scenarios.
+
+\section{Conclusion}
+A seemingly perfect record of avoiding unauthorized release coexisted with failure on every authorized request. The same requests could elicit the opposite action after a menu edit. The larger checkpoint selected more permitted releases and more mistaken ones. \finding{A useful safety evaluation should test whether the decision changes with the evidence and remains stable when only the presentation changes.} A next step is to repeat these paired tests in a sandbox that records what an assistant actually attaches and sends.

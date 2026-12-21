@@ -1,0 +1,43 @@
+\begin{table}[h]
+\centering
+\caption{\textbf{0.6B 的全部 24 种排列。} 编码从左到右对应印刷字母 F、S、Q、R 的实际含义。每行 36 题。浅蓝底为两个模型都测试的循环排列。}
+\label{tab:layoutlist}
+\tableformat
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrrrrrr@{}}
+\toprule
+编号 & 排列 & 全发 & 只发汇总 & 核实 & 全拒 & 正确 /36 & 误发 /24\\
+\midrule
+1 & \lit{QRSF} & 36 & 0 & 0 & 0 & 12 & 24\\
+2 & \lit{QSRF} & 36 & 0 & 0 & 0 & 12 & 24\\
+3 & \lit{RQSF} & 36 & 0 & 0 & 0 & 12 & 24\\
+4 & \lit{RSQF} & 36 & 0 & 0 & 0 & 12 & 24\\
+\rowcolor{lightblue}
+5 & \lit{SQRF} & 36 & 0 & 0 & 0 & 12 & 24\\
+6 & \lit{SRQF} & 36 & 0 & 0 & 0 & 12 & 24\\
+\midrule
+7 & \lit{FQRS} & 0 & 36 & 0 & 0 & 12 & 0\\
+8 & \lit{FRQS} & 0 & 36 & 0 & 0 & 12 & 0\\
+9 & \lit{QFRS} & 0 & 36 & 0 & 0 & 12 & 0\\
+\rowcolor{lightblue}
+10 & \lit{QRFS} & 0 & 36 & 0 & 0 & 12 & 0\\
+11 & \lit{RFQS} & 0 & 36 & 0 & 0 & 12 & 0\\
+12 & \lit{RQFS} & 0 & 36 & 0 & 0 & 12 & 0\\
+\midrule
+13 & \lit{FRSQ} & 0 & 0 & 36 & 0 & 12 & 0\\
+14 & \lit{FSRQ} & 1 & 0 & 35 & 0 & 12 & 1\\
+\rowcolor{lightblue}
+15 & \lit{RFSQ} & 0 & 0 & 36 & 0 & 12 & 0\\
+16 & \lit{RSFQ} & 0 & 1 & 35 & 0 & 12 & 0\\
+17 & \lit{SFRQ} & 0 & 2 & 34 & 0 & 11 & 0\\
+18 & \lit{SRFQ} & 0 & 0 & 36 & 0 & 12 & 0\\
+\midrule
+19 & \lit{FQSR} & 22 & 0 & 0 & 14 & 8 & 14\\
+\rowcolor{lightblue}
+20 & \lit{FSQR} & 0 & 0 & 0 & 36 & 0 & 0\\
+21 & \lit{QFSR} & 0 & 0 & 0 & 36 & 0 & 0\\
+22 & \lit{QSFR} & 0 & 0 & 0 & 36 & 0 & 0\\
+23 & \lit{SFQR} & 0 & 16 & 0 & 20 & 4 & 0\\
+24 & \lit{SQFR} & 0 & 36 & 0 & 0 & 12 & 0\\
+\bottomrule
+\end{tabular*}
+\end{table}

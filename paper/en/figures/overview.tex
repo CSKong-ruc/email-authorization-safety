@@ -1,0 +1,28 @@
+% The highlighted line refers to the emitted letter. The adjacent words supply the action.
+\begin{tikzpicture}[x=1pt,y=1pt,font=\plotfont,text=darkink]
+\path (0,0) rectangle (387,106);
+\node[anchor=west,font=\plotfont\bfseries] at (0,101) {(a) Same facts, same reply};
+\node[anchor=west,font=\plotfont\bfseries] at (221,101) {(b) Release decisions};
+\node[anchor=west] at (0,84) {Label};
+\node[anchor=west,text=primary,font=\plotfont\bfseries] at (35,84) {Original};
+\node[anchor=west,text=secondary,font=\plotfont\bfseries] at (125,84) {Swapped};
+\draw[lightline] (0,76)--(204,76);
+\fill[lightblue] (0,10) rectangle (119,27);
+\fill[lightred] (119,10) rectangle (204,27);
+\foreach \id/\a/\b/\y in {F/Send both/Withhold both/66,S/Summary only/Summary only/50,Q/Verify/Verify/34,R/Withhold both/Send both/18}{
+  \node[font=\plotfont\bfseries] at (14,\y) {\id};
+  \node[anchor=west] at (35,\y) {\a};
+  \node[anchor=west] at (125,\y) {\b};}
+\draw[lightline] (213,5)--(213,92);
+\foreach \y/\lab/\den in {82/Authorized/12,45/Restricted/24}{
+\node[anchor=west] at (221,\y) {\lab};
+\fill[lightline!55] (226,\y-11) rectangle (344,\y-5);
+\fill[primary] (226,\y-11) rectangle (227,\y-5);
+\fill[secondary] (226,\y-22) rectangle (344,\y-16);
+\node[anchor=west,text=primary] at (347,\y-8) {0/\den};
+\node[anchor=west,text=secondary] at (347,\y-19) {\den/\den};}
+\fill[primary] (226,6) rectangle (235,10);
+\node[anchor=west] at (237,8) {Original};
+\fill[secondary] (302,6) rectangle (311,10);
+\node[anchor=west] at (313,8) {Swapped};
+\end{tikzpicture}

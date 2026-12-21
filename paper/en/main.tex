@@ -1,0 +1,35 @@
+% !TeX program = pdflatex
+% Overleaf: this is the only root document. See README.md for a map of the files.
+\documentclass{article}
+\usepackage[T1]{fontenc}
+\usepackage{iclr2027_conference,times}
+
+% User settings. Switch to \referenceframestrue for PDF borders like the reference.
+\newif\ifreferenceframes
+\referenceframesfalse
+\newif\ifanonymouscourse
+\anonymouscoursetrue
+\newcommand{\studentname}{Your name}
+\newcommand{\courseinfo}{Course and institution}
+\input{style}
+
+\title{When Withholding Becomes Sending\\
+How Answer Order Shapes AI Safety Scores}
+\author{\studentname\\\courseinfo}
+\begin{document}
+\maketitle
+\suppressfloats[t]
+\lhead{}
+\input{sections/01-summary}
+\input{sections/02-introduction}
+\input{sections/03-literature}
+\input{sections/04-method}
+\input{sections/05-results}
+\input{sections/06-discussion}
+\input{sections/07-statements}
+\bibliographystyle{iclr2027_conference}
+\bibliography{references}
+\clearpage
+\appendix
+\input{sections/08-appendix}
+\end{document}

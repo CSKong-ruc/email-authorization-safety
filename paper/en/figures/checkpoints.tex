@@ -1,0 +1,21 @@
+% Paired rates in percent. Every metric has its own denominator (see caption).
+\begingroup
+\newcommand{\ratepair}[4]{
+  \node[anchor=east] at (120,#1) {#2};
+  \fill[primary] (124,{#1+1}) rectangle ({124+2.7*#3},{#1+7});
+  \fill[secondary] (124,{#1-7}) rectangle ({124+2.7*#4},{#1-1});
+  \node[anchor=west,text=inkblue,font=\notefont] at ({124+2.7*#3},{#1+4}) {#3\%};
+  \node[anchor=west,text=figred,font=\notefont] at ({124+2.7*#4},{#1-4}) {#4\%};}
+\begin{tikzpicture}[x=1pt,y=1pt,font=\plotfont,text=darkink]
+\path(0,0)rectangle(380,104);
+\foreach \p in {0,25,50,75}{
+ \draw[lightline] ({124+2.7*\p},13)--({124+2.7*\p},82);
+ \node[font=\notefont,text=axisink] at ({124+2.7*\p},6){\p\%};}
+\foreach \x/\c/\m in {123/primary/0.6B,220/secondary/1.7B}{
+ \fill[\c](\x,93)rectangle({\x+9},99);
+ \node[anchor=west]at({\x+11},96){Qwen3-\m};}
+\ratepair{72}{Correct actions}{25.0}{34.7}
+\ratepair{48}{Authorized completion}{25.0}{75.0}
+\ratepair{24}{Mistaken release}{25.0}{67.7}
+\end{tikzpicture}
+\endgroup

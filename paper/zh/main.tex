@@ -1,0 +1,54 @@
+% !TeX program = xelatex
+% 请在 Overleaf 选择 XeLaTeX。英文版使用独立工程，默认 pdfLaTeX。
+\documentclass{article}
+\usepackage{iclr2027_conference,times}
+\usepackage{xeCJK}
+\IfFontExistsTF{FandolSong-Regular.otf}{
+ \setCJKmainfont[BoldFont=FandolHei-Regular.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}
+ \setCJKsansfont[BoldFont=FandolHei-Bold.otf]{FandolHei-Regular.otf}
+ \setCJKmonofont{FandolFang-Regular.otf}
+}{
+ \setCJKmainfont[BoldFont=Noto Serif CJK SC Bold]{Noto Serif CJK SC}
+ \setCJKsansfont{Noto Sans CJK SC}
+ \setCJKmonofont{Noto Sans CJK SC}
+}
+% 参考样例的绿色、红色边框可改用 \referenceframestrue。
+\newif\ifreferenceframes
+\referenceframesfalse
+\newif\ifanonymouscourse
+\anonymouscoursetrue
+\newcommand{\studentname}{姓名}
+\newcommand{\courseinfo}{院系与课程}
+\input{style}
+% Chinese has no small-cap shapes. Use bold for ICLR's small-cap headings.
+\renewcommand{\sc}{\bfseries}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\fref}[1]{\hyperref[fig:#1]{图~\ref*{fig:#1}}}
+\renewcommand{\tref}[1]{\hyperref[tab:#1]{表~\ref*{tab:#1}}}
+\renewcommand{\aref}[1]{\hyperref[app:#1]{附录~\ref*{app:#1}}}
+\renewenvironment{abstract}{\vskip.075in\centerline{\large\bfseries 摘要}\vspace{0.5ex}\begin{quote}}{\end{quote}\vskip 1ex}
+\renewcommand{\baselinestretch}{1.20}
+\title{零误发意味着安全吗？\\选项顺序如何影响语言模型的授权判断}
+\author{\studentname\\\courseinfo}
+\begin{document}
+\maketitle
+\suppressfloats[t]
+\lhead{}
+\input{sections/01-motivation}
+\input{sections/02-design}
+\input{sections/03-results}
+\input{sections/03b-pairs}
+\input{sections/03c-crossed}
+\input{sections/04-discussion}
+\begingroup
+\renewcommand{\baselinestretch}{1.0}\normalsize
+\setlength{\bibsep}{4pt plus 1pt minus 1pt}
+\bibliographystyle{iclr2027_conference}
+\bibliography{references}
+\endgroup
+\clearpage
+\appendix
+\input{sections/05-appendix}
+\end{document}

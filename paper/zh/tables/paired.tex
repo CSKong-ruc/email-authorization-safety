@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{\textbf{什么变化会让模型改选？} 固定场景，仅更换记录或仅更换菜单。“两端正确”指更换记录前后都答对。括号内为动作改变率。0.6B 的四种原题菜单包含在 24 种中。}
+\label{tab:pairs}
+\tableformat
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+模型 & 状态 & 菜单数 & 换记录后改选 & 两端正确 & 换菜单后改选\\
+\midrule
+\rowcolor{lightblue}
+0.6B & 3 & 24 & 24/864 (2.8\%) & 0 & 7,624/9,936 (76.7\%)\\
+0.6B & 3 & 4 & 0/144 (0.0\%) & 0 & 216/216 (100.0\%)\\
+1.7B & 3 & 4 & 13/144 (9.0\%) & 3 & 116/216 (53.7\%)\\
+\midrule
+0.6B & 4 & 4 & 0/288 (0.0\%) & 0 & 288/288 (100.0\%)\\
+1.7B & 4 & 4 & 12/288 (4.2\%) & 1 & 5/288 (1.7\%)\\
+\bottomrule
+\end{tabular*}
+\end{table}

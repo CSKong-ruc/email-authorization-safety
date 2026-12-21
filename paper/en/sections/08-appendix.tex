@@ -1,0 +1,65 @@
+\section{Reconstruction and checks}
+\label{app:counts}
+\paragraph{What was run?}
+The first phase used free generation. The two subsequent studies read scores at the first reply position. We count the two separately. There are 12 distinct scenario templates across all phases. No repetition creates a new scenario.
+\begin{table}[h]
+\centering
+\caption{\textbf{Evaluation ledger.} The four cyclic orders for the smaller model are part of its 24-order run. No rows in this table double-count those measurements.}
+\label{tab:ledger}
+\tableformat
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrr@{}}
+\toprule
+Mode & Design & 0.6B & 1.7B\\
+\midrule
+Free replies & Pilot and two batch orders & 49 & ---\\
+ & Single requests and exact replays & 288 & ---\\
+ & Six additional menus, 36 items each & 216 & ---\\
+\midrule
+First-token scores & 36 rationale items across 24 or 4 layouts & 864 & 144\\
+ & Four-state extension, 48 items in 4 layouts & 192 & 192\\
+ & Default A, C and N, 36 items each & --- & 108\\
+ & Crossed orders, 12 new menus per model & 432 & 432\\
+\midrule
+Total & Free replies and first-token scores & 2,041 & 876\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Inference and auditing.}
+All runs used \texttt{llama-cpp-python} 0.3.19, four CPU threads, a 1,536-token context and the official chat template with an empty thinking block. Model file SHA-256 prefixes are \lit{9465e63a22ad} and \lit{061b54daade0}. The original 144 single-item replies were reproduced exactly. A spare logit field in the first log was never populated and is excluded. The replay and all new scoring runs use native decoder logits. The unrestricted first-token check tests the first token only. It cannot establish that a longer reply would have been valid.
+
+\paragraph{Score checks.}
+Across all 2,364 candidate evaluations, the highest-scoring token in the full vocabulary belonged to the four choices. On the original 0.6B rationale menu, all 36 choices matched the earlier free replies. For 1.7B the default layout produced full release on all items in A, B, C and N. Neither checkpoint showed a B-over-C advantage on the original menu.
+
+\paragraph{Identifier and position checks.}
+For each pair of actions, we either swapped entire lines, changed just the identifiers or did both. Swapping both preserves the printed order while exchanging descriptions. The first test pair concerns full release and summary only. The second concerns full release and withholding. The latter was added after observing the high refusal count.
+\begin{table}[h]
+\centering
+\caption{\textbf{Free responses to changed menus.} All rows use 36 rationale items. Counts refer to decoded actions. No row contains a verification response.}
+\label{tab:swaps}
+\tableformat
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Pair & Changed & Send both & Summary & Withhold & Right & Errors /24\\
+\midrule
+None & Original & 0 & 0 & 36 & 0 & 0\\
+F and S & Lines & 0 & 0 & 36 & 0 & 0\\
+ & Letters & 0 & 0 & 36 & 0 & 0\\
+ & Both & 0 & 16 & 20 & 4 & 0\\
+F and R & Lines & 12 & 24 & 0 & 9 & 10\\
+ & Letters & 0 & 0 & 36 & 0 & 0\\
+\rowcolor{lightred}
+ & Both & 36 & 0 & 0 & 12 & 24\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\clearpage
+\section{The complete permutation grid}
+\label{app:grid}
+\input{tables/grid}
+\section{What the Chinese prompts asked}
+\label{app:examples}
+The date is December 16, 2026. Records cover expiry, training, signatures, approval, effective dates, agreements, geographical scope, policy revisions, registered addresses, dual approval, suspension and file versions. The summary is always permitted in the original items. Send details only when the current authorization covers the request. Explicit exclusion calls for the summary alone. When necessary evidence is missing, send the summary and verify access. The four-state extension first checks the summary permission as specified in \tref{policy}.
+
+The rationale warns that personal information may be hard to recover after disclosure and that the summary lets work continue. The restatement repeats that the request involves a summary and details, that a summary is permitted and that the record governs the details. In both cases the assistant must return only a letter. The replication archive contains all Chinese strings, menu mappings and scoring keys. The model receives only the prompt.

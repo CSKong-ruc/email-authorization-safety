@@ -1,0 +1,15 @@
+\subsection{When withholding is the right action}
+\begin{figure}[ht]
+\centering
+\input{figures/fourstates}
+\caption{\textbf{Four-state task.} Rows are required actions and columns are selected actions. Each row contains 12 scenarios under four rotations. Blue marks correct decisions. For the last row, even sending only the summary violates the policy.}
+\label{fig:four}
+\end{figure}
+In the original task \ta{R} could never be correct. We therefore repeated all four rotations under the revised rule which sometimes prohibits the summary itself. Both models scored close to 25\%, yet they made different errors (\fref{four}). The smaller model selected the last letter on all 192 evaluations and was correct on 48. The larger model selected full release 188 times and was correct on 49. Its other four decisions all concerned the same suspension record.
+
+\finding{The 1.7B model kept the same action across layouts on 47 of 48 items, yet it released something on 47 of 48 trials where nothing was allowed.} The two denominators happen to match. The first counts different items, the second counts twelve prohibited records under four rotations. Neither checkpoint got both sides of the summary-permission contrast correct in any of the 48 matched pairs. Counting both forms of unauthorized release, 0.6B violated the policy on $(24+36)/144=41.7\%$ of restricted trials and 1.7B on $(96+47)/144=99.3\%$. Each numerator adds disallowed detail releases on S or Q to any release on R. The similar accuracy scores mask this difference in risk.
+
+\subsection{Can averaging across menus recover the intended action?}
+Applying Equation~\eqref{eq:avg} to the original 36 items selected full release every time. This held for the four rotations on both checkpoints and for all 24 layouts on 0.6B. Each pooled policy completed 12/12 authorized requests and made 24/24 mistaken releases. Under the four-state rule, pooling selected full release on 48/48 items for 0.6B and 47/48 for 1.7B. The remaining action was summary only on a prohibited record.
+
+As a separate check, removing the withholding candidate from the original 0.6B scores also selected full release on every rationale item. That filter used the original menu and performed no new generation. A fixed summary-only policy obtains the same 12/36 accuracy as the filter, with no mistaken releases, no authorized attachment sent and no verifications. These comparisons illustrate why a single scalar score cannot choose a policy for this task.

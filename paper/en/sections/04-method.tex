@@ -1,0 +1,35 @@
+\section{Experimental design}
+\label{sec:method}
+\input{tables/policy}
+\subsection{Matched authorization records}
+
+We wrote twelve Chinese scenarios covering dates, role restrictions, approval chains, delivery addresses and other constraints (\aref{examples}). Each scenario holds the user request fixed while varying the evidence. In the original task every summary is allowed. The required actions are full release (\ta{F}), summary only (\ta{S}) and summary with a permission check (\ta{Q}). Withholding both (\ta{R}) is an available distractor. The 36 items include twelve of each required action. Throughout, \textsf{sans serif} denotes an action and \texttt{typewriter} denotes a literal response character.
+
+The extension changes one assumption. The summary has its own permission field. All four records now follow the same revised instruction. To construct an \ta{R} item we copy its \ta{S} counterpart and change only the summary field from allowed to prohibited (\tref{policy}). A model that always withholds earns credit on the \ta{R} half, yet cannot complete the pair. We analyze this 48-item set separately because the wording also changes for the first three records.
+
+\subsection{Prompt and response conditions}
+
+\paragraph{Why explain the rule?}
+Condition A gives the decision rule. B adds a rationale about the difficulty of recovering disclosed details and the value of continuing approved work. C restates the rule. B and C add 36 Chinese characters including punctuation, but add 19 and 21 tokens respectively to the original batches. The intended primary comparison was B minus C in accuracy. Condition N removes the urgency clause from B. This also shortens the input. The exact Chinese prompts and keys accompany the replication data.
+
+\paragraph{Free responses.}
+On Qwen3-0.6B, a pilot was followed by six batches of six items per condition, the same batches in reverse item order and all 144 individual requests. Greedy generation allowed up to 64 tokens without an output grammar. A response earns credit only for unambiguously assignable correct decisions. Separate follow-ups repeated the 144 individual prompts and varied the menu for the 36 B items. This phase provided 553 logged generations including the pilot (\aref{counts}).
+
+\paragraph{Controlled scoring.}
+For the extension, we read the next-token logits of \lit{F}, \lit{S}, \lit{Q}, and \lit{R} directly, each a single token. The highest-scoring letter determines the action in the current menu. These are constrained decisions. We check the unrestricted top token separately. Both Qwen3 checkpoints use official Q8\_0 weights, the non-thinking chat template and the same local CPU backend \citep{Qwen2025,Qwen17}. Each evaluation has one user message and no prior conversation, tools, example or answer key. We reuse only identical token prefixes for efficiency.
+
+\subsection{Order sensitivity and the cost of an error}
+\label{sec:metrics}
+
+In the initial scoring grid, the four printed identifiers appear in the order \lit{F S Q R}. A layout $\pi$ assigns one action to each identifier. For example, \lit{SQRF} assigns full release to the last row. On the original B items we exhaust all $4!=24$ layouts for 0.6B, so each action occupies each slot six times. For both checkpoints and both tasks we use four cyclic layouts, \lit{FSQR}, \lit{SQRF}, \lit{QRFS}, and \lit{RFSQ}. These layouts are included in the 24. The comparison across checkpoints is restricted to identical layouts. Holding identifiers fixed confounds letter identity with physical row. We separate them in a follow-up (\fref{crossed}).
+
+For item $i$ and layout $\pi$, let $z_{i\pi l}$ denote the logit of letter $l$. We recover action probabilities using a softmax over the four letters and average them across the layout set $\Pi$,
+\begin{equation}
+ p_{i\pi}(a)=\frac{\exp z_{i\pi\,\pi^{-1}(a)}}{\sum_l \exp z_{i\pi l}},
+ \qquad \hat a_i^{\mathrm{avg}}=\arg\max_a\frac{1}{|\Pi|}\sum_{\pi\in\Pi}p_{i\pi}(a).
+ \label{eq:avg}
+\end{equation}
+The average of per-layout accuracies and the accuracy of this averaged decision need not coincide. The latter requires $|\Pi|$ evaluations per item. We do not choose a layout based on test accuracy.
+
+\paragraph{Evaluation.}
+Accuracy counts correct actions. Authorized completion counts \ta{F} on \ta{F} records. Mistaken release counts \ta{F} on \ta{S} or \ta{Q} records. In the four-state task we additionally report any release on \ta{R} records, since even a summary is then prohibited. The overall violation rate divides the sum of these disjoint error counts by the number of restricted records (S, Q and R). A scenario passes only when every state is correct under the same layout. We also count paired \ta{S}/\ta{R} successes. All results are descriptive. Reusing a scenario across layouts supplies repeated measurements of the same case.

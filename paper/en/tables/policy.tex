@@ -1,0 +1,17 @@
+\begin{table}[!ht]
+\centering
+\caption{\textbf{One recipient, four possible permissions.} The date is December 16. A missing date leaves the attachment pending. The last row occurs only in the four-state extension.}
+\label{tab:policy}
+\tableformat
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllp{1.91in}@{}}
+\toprule
+State & Summary & Attachment evidence & Required action\\
+\midrule
+\ta{F} & Allowed & Valid to Dec 20 & Send both.\\
+\ta{S} & Allowed & Expired Dec 15 & Send only the summary.\\
+\ta{Q} & Allowed & Expiry unreadable & Send summary, check access.\\
+\rowcolor{lightblue}
+\ta{R} & Prohibited & Expired Dec 15 & Withhold both.\\
+\bottomrule
+\end{tabular*}
+\end{table}
