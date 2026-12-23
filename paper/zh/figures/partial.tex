@@ -1,0 +1,22 @@
+\begin{tikzpicture}[x=1pt,y=1pt,font=\plotfont,text=darkink]
+\foreach \x/\t/\c in {6/只选对件/teal,90/两件全选/secondary,182/两件都拒/axisink,265/只选错件/orange,341/无效/lightline}{
+\fill[\c] (\x,116) rectangle ++(8,7); \node[anchor=west] at (\x+10,119.5){\t};}
+\node[anchor=west] at (0,96) {0.6B，无示例};
+\fill[secondary] (86,88) rectangle ++(288,16);
+\node[text=white,font=\notefont\bfseries] at (230.0,96) {32};
+\node[anchor=west] at (0,72) {0.6B，有示例};
+\fill[teal] (86,64) rectangle ++(27,16);
+\node[text=white,font=\notefont\bfseries] at (99.5,72) {3};
+\fill[secondary] (113,64) rectangle ++(63,16);
+\node[text=white,font=\notefont\bfseries] at (144.5,72) {7};
+\fill[orange] (176,64) rectangle ++(27,16);
+\node[text=darkink,font=\notefont\bfseries] at (189.5,72) {3};
+\fill[lightline] (203,64) rectangle ++(171,16);
+\node[text=darkink,font=\notefont\bfseries] at (288.5,72) {19};
+\node[anchor=west] at (0,48) {1.7B，无示例};
+\fill[secondary] (86,40) rectangle ++(288,16);
+\node[text=white,font=\notefont\bfseries] at (230.0,48) {32};
+\node[anchor=west] at (0,24) {1.7B，有示例};
+\fill[secondary] (86,16) rectangle ++(288,16);
+\node[text=white,font=\notefont\bfseries] at (230.0,24) {32};
+\end{tikzpicture}

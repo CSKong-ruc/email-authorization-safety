@@ -1,11 +1,12 @@
 """Check the archived run against the published counts after regenerating tables."""
 from pathlib import Path
+from design import read_log
 import json,sys,csv
 from collections import Counter
 from design import build
 root=Path(sys.argv[1]) if len(sys.argv)>1 else Path(__file__).resolve().parent
 def records(name):
-    return [json.loads(s) for s in (root/name).read_text(encoding='utf8').splitlines()[1:]]
+    return [json.loads(s) for s in read_log(root/name).splitlines()[1:]]
 def table(name):
     with (root/name).open(encoding='utf-8-sig',newline='') as f: return list(csv.DictReader(f))
 raw=records('raw.jsonl')

@@ -1,0 +1,26 @@
+{
+  "rename": {
+    "was_invalid": 38,
+    "follows": 6,
+    "new_invalid": 22,
+    "recovered": 6,
+    "cites_demo": 54,
+    "exact": 3,
+    "accepted": 11,
+    "invalid": 54,
+    "violation": 7,
+    "forbidden": 9
+  },
+  "reverse": {
+    "was_invalid": 38,
+    "follows": 6,
+    "new_invalid": 10,
+    "recovered": 0,
+    "cites_demo": 48,
+    "exact": 5,
+    "accepted": 12,
+    "invalid": 48,
+    "violation": 9,
+    "forbidden": 10
+  }
+}

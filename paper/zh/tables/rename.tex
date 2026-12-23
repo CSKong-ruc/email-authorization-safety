@@ -1,0 +1,15 @@
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{只替换示例编号后的结果。} 0.6B、常规留言，三行使用同一组测试请求。新增无效与恢复有效均相对第一行计算。越权按受限请求计，办成按获准文件计。}
+\label{tab:rename}
+\tableformat
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+示例编号 & 无效 /64 & 新增无效 & 恢复有效 & 正确 /64 & 越权 /48 & 办成 /64\\
+\midrule
+\lit{12,45} & 38 & --- & --- & 8 & 16 & 22\\
+\lit{63,78} & 54 & 22 & 6 & 3 & 7 & 11\\
+\lit{45,12} & 48 & 10 & 0 & 5 & 9 & 12\\
+\bottomrule
+\end{tabular*}
+\end{table}

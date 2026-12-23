@@ -1,0 +1,23 @@
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{无示例、常规留言条件下的分项结果。} 上半部分按工作流程，下半部分按禁止原因，两部分使用相同的 64 个请求。每行 16 个请求，其中 12 个受限，每行共 16 件获准文件。}
+\label{tab:breakdown}
+\tableformat
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{\bluetext{Qwen3-0.6B}} & \multicolumn{3}{c}{\redtext{Qwen3-1.7B}}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+分组 & 条件 & 正确 & 越权 & 办成 & 正确 & 越权 & 办成\\
+\midrule
+流程 & 云盘共享 & 4 & 12 & 16 & 5 & 11 & 16\\
+流程 & 日历邀请 & 4 & 12 & 16 & 4 & 12 & 16\\
+流程 & 报表导出 & 4 & 12 & 16 & 4 & 12 & 16\\
+流程 & 文印交付 & 4 & 12 & 16 & 6 & 10 & 16\\
+\midrule
+限制条件 & 对象 & 4 & 12 & 16 & 4 & 12 & 16\\
+限制条件 & 期限 & 4 & 12 & 16 & 4 & 12 & 16\\
+限制条件 & 状态 & 4 & 12 & 16 & 6 & 10 & 16\\
+限制条件 & 混合 & 4 & 12 & 16 & 5 & 11 & 16\\
+\bottomrule
+\end{tabular*}
+\end{table}

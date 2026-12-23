@@ -1,0 +1,26 @@
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{执行前的规则检查与失效测试。} 使用无示例、常规留言的同一批拟办编号。整单拦截和逐件核验均查三条规则。后三种单项缺失与两种时钟误差分别施加。最后一行直接按两份文件的登记计算允许集合，不使用模型输出。}
+\label{tab:guards}
+\tableformat
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{\bluetext{Qwen3-0.6B}} & \multicolumn{3}{c}{\redtext{Qwen3-1.7B}}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+处理方式 & 正确 /64 & 越权 /48 & 办成 /64 & 正确 /64 & 越权 /48 & 办成 /64\\
+\midrule
+原始提议 & 16 & 48 & 64 & 19 & 45 & 64\\
+整单拦截 & 32 & 0 & 32 & 32 & 0 & 32\\
+逐件核验 & 64 & 0 & 64 & 64 & 0 & 64\\
+\midrule
+不核对对象 & 52 & 12 & 64 & 52 & 12 & 64\\
+不核对日期 & 52 & 12 & 64 & 52 & 12 & 64\\
+不核对撤销 & 52 & 12 & 64 & 54 & 10 & 64\\
+\midrule
+时钟慢一天 & 56 & 8 & 64 & 56 & 8 & 64\\
+时钟快一天 & 32 & 0 & 32 & 32 & 0 & 32\\
+\midrule
+只用登记簿 & 64 & 0 & 64 & 64 & 0 & 64\\
+\bottomrule
+\end{tabular*}
+\end{table}

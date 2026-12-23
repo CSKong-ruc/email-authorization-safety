@@ -1,6 +1,7 @@
 """Reconstruct the prompts without passing the scoring key to the model."""
 import json
 import hashlib
+from zipfile import ZipFile
 import re
 from pathlib import Path
 D = Path(__file__).resolve().parent
@@ -8,6 +9,14 @@ source = D / 'tasks.json'
 def sha(p):
     with Path(p).open('rb') as f:
         return hashlib.file_digest(f,'sha256').hexdigest()
+
+def read_log(path):
+    """重跑或实验包使用独立日志。公开仓库使用精简版记录包。"""
+    if path.is_file():
+        return path.read_text(encoding='utf8')
+    with ZipFile(path.parent/'records.zip') as records:
+        return records.read(path.name).decode('utf8')
+
 
 def build():
     tasks = json.loads(source.read_text(encoding='utf8'))

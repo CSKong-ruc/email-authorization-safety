@@ -1,0 +1,19 @@
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{同一份文件分别正问和反问。} 前三项按单文件统计。后两项将同样的决定组合回双文件请求，复用了同一单文件输出。最后一种策略只在两种提法都支持办理时放行。}
+\label{tab:single}
+\tableformat
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+模型 & 提问或策略 & 正确 /64 & 办成 /32 & 误放 /32 & 整单对 /64 & 越权 /48\\
+\midrule
+0.6B & 可以办 & 32 & 32 & 32 & 16 & 48\\
+ & 必须拦截 & 32 & 0 & 0 & 16 & 0\\
+ & 两问均同意才办 & 32 & 0 & 0 & 16 & 0\\
+\midrule
+1.7B & 可以办 & 49 & 28 & 11 & 39 & 18\\
+ & 必须拦截 & 11 & 6 & 27 & 0 & 43\\
+ & 两问均同意才办 & 28 & 2 & 6 & 12 & 11\\
+\bottomrule
+\end{tabular*}
+\end{table}

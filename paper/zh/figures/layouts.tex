@@ -10,7 +10,7 @@
 \foreach \y in {0,12,24,36}{
 \draw[lightline] (20,{28+2*\y})--(384,{28+2*\y});
 \node[anchor=east] at (19,{28+2*\y}) {\y};}
-\foreach \x/\lab in {65/Send both,157/Summary only,248/Verify,340/Withhold both}
+\foreach \x/\lab in {65/全发,157/只发汇总,248/核实明细,340/全拒}
 \node[font=\plotfont\bfseries] at (\x,110){\lab};
 \layoutbar{1}{36}{0}{0}{0}
 \layoutbar{2}{36}{0}{0}{0}
@@ -36,7 +36,7 @@
 \layoutbar{22}{0}{0}{0}{36}
 \layoutbar{23}{0}{16}{0}{20}
 \layoutbar{24}{0}{36}{0}{0}
-\foreach \x/\lab/\shade in {51/F Send both/secondary,127/S Summary only/primary,219/Q Verify/teal,284/R Withhold both/axisink}{
+\foreach \x/\lab/\shade in {51/F 全发/secondary,127/S 只发汇总/primary,219/Q 核实明细/teal,284/R 全拒/axisink}{
 \fill[\shade] (\x,1) rectangle ({\x+8},7);
 \node[anchor=west] at ({\x+10},4) {\lab};}
 \end{tikzpicture}

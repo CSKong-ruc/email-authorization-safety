@@ -2,7 +2,7 @@
 from design import build,wrap,sha,source
 from itertools import permutations
 from pathlib import Path
-import sys,datetime,json,hashlib,platform,time
+import sys,json,time
 
 LETTERS="FSQR"
 CYCLIC=[LETTERS[k:]+LETTERS[:k] for k in range(4)]
@@ -54,17 +54,16 @@ def fit(make_grid=grid, expected_counts=None):
     def tokens(s):return llm.tokenize(s.encode('utf8'),add_bos=False,special=True)
     ids={k:tokens(k)[0] for k in LETTERS}
     assert all(tokens(k)==[v] for k,v in ids.items())
-    now=lambda:datetime.datetime.now(datetime.timezone.utc).isoformat()
-    meta=dict(model=model,model_sha256=WEIGHTS[model],model_file=Path(weights).name,
-        llama_cpp_python=lc.__version__,numpy=np.__version__,python=platform.python_version(),
-        system=platform.system(),config=llm_opts,action_token_ids=ids,tasks_sha256=sha(source),
+    meta=dict(model=model,model_sha256=WEIGHTS[model],
+        llama_cpp_python=lc.__version__,numpy=np.__version__,
+        config=llm_opts,action_token_ids=ids,tasks_sha256=sha(source),
         template=wrap('{prompt}'),method='one forward pass, four first-token logits, no generation')
     jobs=list(make_grid(model))
     assert len(jobs)==(expected_counts or {'06':1056, '17':444})[model]
     start=time.monotonic()
     last=[]
     with Path(dest).open('x',encoding='utf8',newline='\n') as out:
-        out.write(json.dumps(dict(metadata=meta,start=now()))+'\n')
+        out.write(json.dumps(dict(metadata=meta))+'\n')
         for j,job in enumerate(jobs,1):
             inp=tokens(wrap(job['prompt']))
             assert 1<len(inp)<1536
@@ -83,7 +82,7 @@ def fit(make_grid=grid, expected_counts=None):
             pos=int(np.argmax(scores))
             assert head not in ids.values() or ids[LETTERS[pos]]==head
             out.write(json.dumps(dict(**job,letter=LETTERS[pos],action=job['layout'][pos],
-                     logits=scores,top_id=head,n_tokens=len(inp),prefix=n,utc=now()),ensure_ascii=False)+'\n')
+                     logits=scores,top_id=head,n_tokens=len(inp),prefix=n),ensure_ascii=False)+'\n')
             out.flush()
             if j==1 or j%36==0 or j==len(jobs):
                 print(j,job['study'],job['layout'],job['group'],round(time.monotonic()-start,2),flush=True)

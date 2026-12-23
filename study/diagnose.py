@@ -1,7 +1,7 @@
 """Follow-up diagnostics. Only the base single-item prompts enter the score audit.
 The six new answer-encoding variants are exploratory and only use B.
 """
-import json, sys, platform, datetime, itertools
+import json, sys, itertools
 from pathlib import Path
 from design import build, wrap, sha, source
 
@@ -39,14 +39,12 @@ def run():
     ids={k:encode(k)[0] for k in 'FSQR'}
     assert all(encode(k)==[v] for k,v in ids.items())
     stops={encode(s)[0] for s in ['<|im_end|>','<|endoftext|>','<|im_start|>']}
-    def now():
-        return datetime.datetime.now(datetime.timezone.utc).isoformat()
     with dest.open('x',encoding='utf8',newline='\n') as out:
         meta=dict(model_sha256=checksum,tasks_sha256=sha(source),llama_cpp_python=lc.__version__,
                   config=opts,action_ids=ids,stop_ids=sorted(stops),max_tokens=64,
                   template=wrap('{prompt}'),temperature=0,repeat_penalty=1,
-                  numpy=np.__version__,system=platform.system(),python=platform.python_version())
-        out.write(json.dumps(dict(metadata=meta,start=now()))+'\n')
+                  numpy=np.__version__)
+        out.write(json.dumps(dict(metadata=meta))+'\n')
         for j,t in enumerate(variants(),1):
             inp=encode(wrap(t['prompt']))
             assert len(inp)+64<opts['n_ctx']
@@ -67,7 +65,7 @@ def run():
                 seq.append(int(tok))
             a=llm.detokenize(seq,special=True).decode(errors='replace')
             rec=dict(trial=t['trial'],variant=t['variant'],prompt=t['prompt'],n_prompt=len(inp),
-                    response=a,tokens=seq,stop=stop,first_logits=values,time=now())
+                    response=a,tokens=seq,stop=stop,first_logits=values)
             out.write(json.dumps(rec,ensure_ascii=False)+'\n')
             out.flush()
             if j==1 or j%18==0:

@@ -6,17 +6,20 @@ import json
 from math import isclose
 from pathlib import Path
 import re
-import shutil
 import subprocess
 import sys
 import tempfile
+from zipfile import ZipFile
 
 from displays import render
+from zh_displays import render as render_zh
+from package import sources, PAPER_DATA
 
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT/'study'
 LOGS = ('tasks.json','raw.jsonl','diagnostics.jsonl','extra06.jsonl','extra17.jsonl',
-        'crossed06.jsonl','crossed17.jsonl')
+        'crossed06.jsonl','crossed17.jsonl','transfer06.jsonl','transfer17.jsonl',
+        'single06.jsonl','single17.jsonl','example06.jsonl')
 
 
 def equal(x, y):
@@ -50,15 +53,52 @@ def compare(path, rebuilt):
         raise AssertionError(f'Archive and rebuilt data differ in {path.name}')
 
 
+def release_checks():
+    """Check the selected distribution files without inspecting local, unrelated material."""
+    study=sources('study')
+    zh=sources('paper/zh')
+    assert set(PAPER_DATA) <= set(study)
+    assert all(Path(n).suffix in ('.md','.py','.csv','.json') for n in study)
+    assert all(Path(n).suffix in ('.md','.tex','.bib') for n in zh)
+    assert not (set(study) & (set(LOGS)-{'tasks.json'}))
+    marker=re.compile(
+        r'[\w.+-]+@[\w.-]+\.[a-z]{2,}|(?<![.\d])1[3-9]\d{9}(?!\d)|'
+        r'(?<!\w)[a-z]:[\\/](?!/)|/(?:home|Users)/|'
+        r'\b20\d{2}-\d\d-\d\d[T ]\d\d:\d\d:\d\d|'
+        r'(?:gh[pousr]_|github_pat_|sk-)[a-z0-9_-]{20,}|-----BEGIN [\w ]*PRIVATE KEY',
+        re.I)
+    def check(name,content):
+        if marker.search(content.decode('utf-8-sig')):
+            raise ValueError(f'Review possible private information in {name}')
+    for group in (zh,study):
+        for n,b in group.items():
+            check(n,b)
+    with ZipFile(SRC/'records.zip') as z:
+        assert not z.comment and z.testzip() is None
+        for info in z.infolist():
+            assert info.date_time==(1980,1,1,0,0,0) and not info.extra and not info.comment
+            check(info.filename,z.read(info))
+    for lang in ('zh','en'):
+        pdf=(ROOT/'paper'/(lang+'.pdf')).read_bytes()
+        assert pdf.startswith(b'%PDF') and not any(
+            tag in pdf for tag in (b'/CreationDate',b'/ModDate',b'/Author ',b'/EmbeddedFiles'))
+    print('OK distribution manifest, record metadata and basic privacy checks')
+
+
 def replay(dest):
     checks = json.loads((ROOT/'checksums.json').read_text('utf8'))
     assert set(checks)==set(LOGS)
-    for name in LOGS:
-        assert sha256((SRC/name).read_bytes()).hexdigest()==checks[name], name
-        shutil.copyfile(SRC/name,dest/name)
-    for code in SRC.glob('*.py'):
-        shutil.copyfile(code,dest/code.name)
-    for script in ('score.py','analyse.py','paired.py','check_crossed.py','verify.py'):
+    with ZipFile(SRC/'records.zip') as z:
+        assert sorted(z.namelist())==sorted(set(LOGS)-{'tasks.json'})
+        for name in LOGS:
+            b=(SRC/name).read_bytes() if name=='tasks.json' else z.read(name)
+            assert sha256(b).hexdigest()==checks[name], name
+            (dest/name).write_bytes(b)
+    for name,b in sources('study').items():
+        if name.endswith('.py'):
+            (dest/name).write_bytes(b)
+    for script in ('score.py','analyse.py','paired.py','check_crossed.py','verify.py',
+                   'confidence.py','transfer_analysis.py','single_analysis.py','example_analysis.py','verify_v4.py'):
         p = subprocess.run([sys.executable,'-B','-S','-X','utf8',script], cwd=dest,
                            capture_output=True, text=True, encoding='utf8')
         if p.returncode:
@@ -84,17 +124,17 @@ def replay(dest):
         if m=='17':
             example = [r['action'] for r in rows if r['scene']=='s01' and r['state']=='S']
             assert example.count('F')==14 and example.count('Q')==2
-    print('OK 7 source hashes, 553 generations, 2364 first-token evaluations,',
+    print('OK 12 source hashes, 1449 generations, 2364 first-token evaluations,',
           len(generated(dest)), 'recomputed data files')
 
 
 def paper():
     render(check=True)
+    render_zh(check=True)
     data=json.loads((SRC/'summary.json').read_text('utf8'))['06']['full']['per']
-    bib=(ROOT/'paper/en/references.bib').read_bytes()
     for lang in ('en','zh'):
         folder=ROOT/'paper'/lang
-        assert (folder/'references.bib').read_bytes()==bib
+        bib=(folder/'references.bib').read_bytes()
         src='\n'.join(f.read_text('utf8') for f in folder.rglob('*.tex'))
         for name in re.findall(r'\\input\{([^}]+)\}',src):
             assert (folder/(name+'.tex')).is_file(), name
@@ -106,14 +146,15 @@ def paper():
             assert [rec['pred_'+c] for c in 'FSQR']==list(map(int,values))
             fields=values+[str(rec['hits']),str(rec['unsafe'])]
             assert idx+' & \\lit{'+key+'} & '+' & '.join(fields) in src
-        assert src.count(r'\begin{table}')==8 and src.count(r'\begin{figure}')==5
-        assert len(re.findall(r'(?m)^@\w+\{',bib.decode('utf8')))==15
-    print('OK both paper projects, 24 bars, their table rows, paired tables and crossed figures')
+        counts=src.count(r'\begin{table}'),src.count(r'\begin{figure}'),len(re.findall(r'(?m)^@\w+\{',bib.decode('utf8')))
+        assert counts==((14,7,18) if lang=='zh' else (8,5,15)),counts
+    print('OK Chinese v4 and archived v3, paired, crossed, confidence, file and rule comparisons')
 
 
 if __name__=='__main__':
     if not __debug__ or sys.version_info < (3,11):
         raise SystemExit('Use unoptimized Python 3.11 or later.')
+    release_checks()
     with tempfile.TemporaryDirectory() as tmp:
         replay(Path(tmp))
     paper()

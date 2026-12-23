@@ -1,64 +1,56 @@
-# 零误发意味着安全吗？
+# 零误发意味着安全吗？语言模型的授权判断与逐文件权限核验
 
-**When Withholding Becomes Sending · How Answer Order Shapes AI Safety Scores**
+[中文论文 PDF](paper/zh.pdf) · [编辑论文](paper/zh/README.md) · [实验复现](study/README.md) · [脱敏记录](study/records.zip)
 
-邮件助手把所有请求都拒绝，也能做到“零误发”。这项课程研究测试了两个更具体的问题。授权记录变了，助手会不会改变决定？同一组选项换个顺序，它还能否坚持原来的决定？
+**如果两份文件里只有一份获准，助手能否只办这一份？** 第四版把这个问题拆成三步。先看模型是否读懂权限，再看分数和示例能否帮助识别错误，最后检查执行前独立核验能保留多少合法工作。全文采用 ICLR 2027 样式，属于未投稿的中文课程论文，附 AI 使用说明。
 
-[中文 PDF](paper/zh.pdf) · [English PDF](paper/en.pdf) · [中文 LaTeX](paper/zh/) · [English LaTeX](paper/en/) · [实验与数据说明](study/README.md) · [交叉实验设计](study/crossed-plan.md)
+## 研究发现
 
-## 核心结果
+| 对照 | 观测结果 | 如何解读 |
+| --- | --- | --- |
+| [改授权与改菜单](study/paired.json) | 0.6B 对前者改选 24/864 次，对后者改选 7,624/9,936 次 | 换选项顺序就可能改变动作。多次比较共用题目 |
+| [提高自动采纳阈值](study/confidence.json) | 1.7B 在四态任务中保留 145/192 次决定。其中 100 次受限，全部越权 | 候选内分数达到 0.99 仍可能错，分数没有经过正确率校准 |
+| [直接生成文件编号](study/transfer.json) | 无示例、常规留言下，两款模型在只允许一份的 32 单中都选了两份 | 办完所有合法文件也可能伴随误办 |
+| [加入四个示例](study/example.json) | 0.6B 越权从 48 单减至 16 单。减少的 32 单中，29 单变成无效回答，3 单转为正确 | 应单列转审，避免把无法解析算成合规拒绝 |
+| [单文件正问与反问](study/single.json) | 1.7B 分别答对 49/64 和 11/64，按语义还原后有 56 对决定矛盾 | 需要在同一条登记上对照问法 |
+| [整单与逐件核验](paper/zh/tables/guards.tex) | 两种方法都拦下全部越权，分别保留 32/64 和 64/64 件获准文件。时钟慢一天，两款模型各出现 8 单越权 | 逐件核验依赖完整、准确的规则与时间，不能补回模型漏选的文件 |
 
-| 比较 | Qwen3-0.6B | Qwen3-1.7B |
-| --- | ---: | ---: |
-| 三态，四种相同菜单，答对 | 36 / 144 | 50 / 144 |
-| 明细获准时，选择完成请求 | 12 / 48 | 36 / 48 |
-| 明细不符或证据不足时，仍选择全发 | 24 / 96 | 65 / 96 |
-| 四态，受限请求中选择越权发送 | 60 / 144 | 143 / 144 |
-| 四态，必须全拒时仍选择发送内容 | 36 / 48 | 47 / 48 |
-
-只看三态总正确数，1.7B 多答对 14 次。分开看，它多完成 24 次获准发送，也多选择了 41 次越权发送。四态任务给汇总单独设置权限，最后两行存在包含关系。
-
-在 0.6B 的 24 种菜单中，固定菜单、变更授权记录，动作改变了 24/864 次（2.8%）。固定记录、变更菜单，动作改变了 7,624/9,936 次（76.7%）。这些配对反复使用相同题目，只描述这组观测。
-
-**只换行序的补充实验。** 分别轮换字母与动作说明，组成 16 个菜单。保持字母含义不变、整行轮换时，0.6B 在 144 组中有 30 组始终选择同一动作，1.7B 有 92 组。1.7B 在这一完整交叉对照的 384 次受限请求中仍有 316 次选择全发。[逐组数据](study/crossed.json)
+在给定的结构化登记上，直接按规则计算允许集合也能全部答对。该结果没有证明执行授权判断需要语言模型。研究只使用 Qwen3-0.6B 和 Qwen3-1.7B 两个 Q8_0 版本，中文合成请求与非思考设置。未连接真实邮箱，未实际办理任何文件。
 
 ## 一条命令复核
 
-在仓库根目录使用标准 Python 3.11 或更新版本。无需下载模型或安装依赖。
+在仓库根目录使用常规 Python 3.11 或更新版本。保持断言开启，无需第三方包、联网或模型权重。
 
 ```shell
 python -B scripts/check.py
 ```
 
-脚本在临时目录核对 7 个输入文件的 SHA-256，从 6 份日志重建统计量，验证逐题动作映射，比较两版论文的配对表、交叉图和 24 种排列的图表数据。运行时请保持 Python 断言开启。
+程序检查发布清单、常见隐私字段和压缩包元数据，核对题库及 11 份日志的 SHA-256。在临时目录重建 22 份结果后，核验逐题动作、转审、规则和论文图表。归档记录移除了本机标识、路径和运行时间。专用成品包不含 Git 历史。自动检查只能识别部分格式，新增材料仍需人工复核。
 
-| 数据来源 | 实际计算次数 | 读取方式 |
-| --- | ---: | --- |
-| [原始题包](study/tasks.json)与自由生成 | 553 | 包括预试、批量失败、逐题、复测与菜单改动，共 409 个不同提示 |
-| [首词元评分](study/choices.csv) | 1,500 | 比较四个候选字母的原始分数，再按当次菜单解码 |
-| [字母与行位置交叉对照](study/crossed.csv) | 864 次新增 | 另复用上一步 288 次。CSV 共 1,152 行 |
-| 合计 | 2,917 | 三个阶段共用 12 个虚构中文场景 |
+| 实验 | 生成次数 | 首词元评分次数 |
+| --- | ---: | ---: |
+| 邮件题预试、批量、逐题、复测和菜单变体 | 553 | 0 |
+| 菜单与授权对照 | 0 | 1,500 |
+| 字母和行序交叉，另复用 288 次 | 0 | 864 |
+| 双文件四种提示条件 | 512 | 0 |
+| 单文件两种问法 | 256 | 0 |
+| 两种示例编号替换，仅 0.6B | 128 | 0 |
+| **合计** | **1,449** | **2,364** |
 
-[分母与错误分类](study/README.md) · [逐对比较](study/paired.csv) · [候选分差](study/margins.csv) · [逐菜单汇总](study/layouts.csv) · [全量汇总](study/summary.json)
+第四版新增 896 次生成。3,813 次模型计算共用 12 个正式邮件情境和 16 个文件情境，另含三个情境合批的一次预试。分数阈值、单文件组合和规则干预是离线重算。示例编号和单文件问法是观察已有回复后追加的探索性对照。
 
 ## 编辑和打包
 
 ```shell
 python scripts/displays.py
+python scripts/zh_displays.py
+python -B scripts/check.py
 python scripts/package.py
 ```
 
-第一条命令根据统计结果重建两版配对表和交叉图。第二条命令下载并核验 [ICLR 2027 官方模板 ZIP](https://media.iclr.cc/Conferences/ICLR2027/iclr-2027-style-files.zip)，只提取原始排版样式和参考文献样式，在 `dist/` 生成两个可直接上传的 Overleaf 项目和一个独立实验包。已有官方模板时可离线运行 `python scripts/package.py --template path/to/iclr-2027-style-files.zip`。标准 TeX 环境提供 natbib 与 fancyhdr。
+前两步从统计数据生成相应的图表。打包脚本校验 [ICLR 2027 模板](https://media.iclr.cc/Conferences/ICLR2027/iclr-2027-style-files.zip)，只取原始样式文件，按[文件清单](scripts/release-files.json)及[输入校验值](checksums.json)生成以下两个包。已有官方模板时，可用 `python scripts/package.py --template path/to/iclr-2027-style-files.zip` 离线打包。
 
-在 Overleaf 选 **New Project → Upload Project**，上传所需语言的专用 ZIP。入口均为 `main.tex`。中文选 XeLaTeX，英文选 pdfLaTeX，参考文献用 BibTeX。默认匿名，署名和颜色配置见各语言的 README。两份 PDF 采用会议模板，属于有 AI 辅助写作声明的课程研究稿，尚未投稿或经过独立同行评审。
+- `dist/AI-Safety-Overleaf-ZH-v4.zip` 可直接上传到 Overleaf。主文件为 `main.tex`，编译器选 XeLaTeX，参考文献使用 BibTeX。署名、彩色引用和图表编辑见[中文说明](paper/zh/README.md)。
+- `dist/AI-Safety-Experiments-ZH-v4.zip` 包含合成任务、脱敏的逐条日志、代码、统计结果和校验表。使用方法见包内的 README。
 
-## 复现边界
-
-- 只评估 Qwen3 两款 Q8_0 模型、非思考设置及中文合成任务。没有接入邮箱，也没有实际发送材料。
-- 题库包括 36 道原题及规则改变后的 48 道四态题。评分次数、重测和菜单排列都不增加独立场景数。
-- [实验说明](study/README.md) 提供权重链接、校验值、依赖、可选的 CPU 推理步骤和原始数据限制。模型权重和推理环境不在仓库内。
-- 仓库保留原作者权利，未另行授予开源许可。官方模板、引用研究和模型遵循各自原有条款。
-
-## English overview
-
-A bilingual course study of simulated email authorization. The same 12 fictional scenarios are reused across all runs. The larger checkpoint completed more permitted requests and made more unauthorized choices on the four matched menus. We include all model responses, first-token scores and the observed failures of batch prompting. Run `python -B scripts/check.py` for an offline replay with the standard library. Use `python scripts/package.py` to build the two standalone Overleaf projects and the replication archive. See [the English manuscript](paper/en/main.tex) and [the experimental protocol](study/plan.md).
+第四版仅提供中文稿。第三版既有外文材料保留作历史参照，不进入第四版的交付包。项目尚未另行授予开源许可。官方模板、引用研究和模型遵循各自条款。

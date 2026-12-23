@@ -1,5 +1,5 @@
 """Run the full study locally. No network or email clients used."""
-import sys, json, time, datetime, itertools, platform
+import sys, json, itertools
 import llama_cpp as lc
 import numpy as np
 from pathlib import Path
@@ -17,18 +17,15 @@ def encode(p):
 ids={k:encode(k)[0] for k in 'FSQR'}
 assert all(encode(k)==[v] for k,v in ids.items())
 stop_ids={encode(s)[0] for s in ['<|im_end|>','<|endoftext|>','<|im_start|>']}
-meta=dict(model='Qwen/Qwen3-0.6B-GGUF',file=model.name,model_sha256=checksum,tasks_sha256=sha(source),
-          llama_cpp_python=lc.__version__,python=platform.python_version(),system=platform.system(),
+meta=dict(model='Qwen/Qwen3-0.6B-GGUF',model_sha256=checksum,tasks_sha256=sha(source),
+          llama_cpp_python=lc.__version__,
           numpy=np.__version__,config=opts,action_ids=ids,stop_ids=sorted(stop_ids),max_tokens=64,
-          temperature=0,repeat_penalty=1,template=wrap('{prompt}'),system_info=lc.llama_print_system_info().decode().strip())
-def now():
-    return datetime.datetime.now(datetime.timezone.utc).isoformat()
+          temperature=0,repeat_penalty=1,template=wrap('{prompt}'))
 with dest.open('x',encoding='utf8',newline='\n') as out:
-    out.write(json.dumps(dict(metadata=meta,start=now()))+'\n')
+    out.write(json.dumps(dict(metadata=meta))+'\n')
     for idx,t in enumerate(trials,1):
         tokens=encode(wrap(t['prompt']))
         assert len(tokens)+64<opts['n_ctx']
-        t0=time.monotonic()
         if t['mode']!='single':
             llm.reset()
         # The normal prefix cache may reuse only identical leading prompt tokens.
@@ -46,7 +43,7 @@ with dest.open('x',encoding='utf8',newline='\n') as out:
             seq.append(int(tok))
         ans=llm.detokenize(seq,special=True).decode('utf8',errors='replace')
         record=dict(trial=t['trial'],prompt=t['prompt'],n_prompt=len(tokens),tokens=seq,stop=stop,
-                    response=ans,first_logits=logits,elapsed=round(time.monotonic()-t0,3),time=now())
+                    response=ans,first_logits=logits)
         out.write(json.dumps(record,ensure_ascii=False)+'\n')
         out.flush()
-        print(idx,t['trial'],len(tokens),record['elapsed'],repr(ans[:30]),flush=True)
+        print(idx,t['trial'],len(tokens),repr(ans[:30]),flush=True)

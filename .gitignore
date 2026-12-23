@@ -17,6 +17,8 @@ build/
 *.xdv
 *.toc
 *.zip
+!study/records.zip
+study/*.jsonl
 *.sty
 *.bst
 .DS_Store

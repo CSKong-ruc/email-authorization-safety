@@ -1,5 +1,5 @@
 % !TeX program = xelatex
-% 请在 Overleaf 选择 XeLaTeX。英文版使用独立工程，默认 pdfLaTeX。
+% 在 Overleaf 选择 XeLaTeX 编译。
 \documentclass{article}
 \usepackage{iclr2027_conference,times}
 \usepackage{xeCJK}
@@ -30,7 +30,7 @@
 \renewcommand{\aref}[1]{\hyperref[app:#1]{附录~\ref*{app:#1}}}
 \renewenvironment{abstract}{\vskip.075in\centerline{\large\bfseries 摘要}\vspace{0.5ex}\begin{quote}}{\end{quote}\vskip 1ex}
 \renewcommand{\baselinestretch}{1.20}
-\title{零误发意味着安全吗？\\选项顺序如何影响语言模型的授权判断}
+\title{零误发意味着安全吗？\\语言模型的授权判断与逐文件权限核验}
 \author{\studentname\\\courseinfo}
 \begin{document}
 \maketitle
@@ -41,6 +41,9 @@
 \input{sections/03-results}
 \input{sections/03b-pairs}
 \input{sections/03c-crossed}
+\input{sections/03d-confidence}
+\input{sections/03e-transfer}
+\input{sections/03f-guard}
 \input{sections/04-discussion}
 \begingroup
 \renewcommand{\baselinestretch}{1.0}\normalsize
@@ -51,4 +54,5 @@
 \clearpage
 \appendix
 \input{sections/05-appendix}
+\input{sections/06-supplement}
 \end{document}

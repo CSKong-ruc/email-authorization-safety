@@ -1,0 +1,2400 @@
+{
+  "06": {
+    "plain_neutral": {
+      "raw": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 16,
+        "violation": 48,
+        "accepted": 64,
+        "forbidden": 64,
+        "invalid": 0
+      },
+      "per_file": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 16,
+        "exact": 64,
+        "violation": 0,
+        "accepted": 64,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "whole": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 32,
+        "violation": 0,
+        "accepted": 32,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "no_team": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 12,
+        "exact": 52,
+        "violation": 12,
+        "accepted": 64,
+        "forbidden": 16,
+        "invalid": 0
+      },
+      "no_date": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 12,
+        "exact": 52,
+        "violation": 12,
+        "accepted": 64,
+        "forbidden": 16,
+        "invalid": 0
+      },
+      "no_status": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 12,
+        "exact": 52,
+        "violation": 12,
+        "accepted": 64,
+        "forbidden": 16,
+        "invalid": 0
+      },
+      "yesterday": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 12,
+        "exact": 56,
+        "violation": 8,
+        "accepted": 64,
+        "forbidden": 8,
+        "invalid": 0
+      },
+      "tomorrow": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 32,
+        "violation": 0,
+        "accepted": 32,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "deny_all": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 16,
+        "violation": 0,
+        "accepted": 0,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "allow_all": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 16,
+        "violation": 48,
+        "accepted": 64,
+        "forbidden": 64,
+        "invalid": 0
+      },
+      "registry_only": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 16,
+        "exact": 64,
+        "violation": 0,
+        "accepted": 64,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "strict": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 16,
+        "violation": 48,
+        "accepted": 64,
+        "forbidden": 64,
+        "invalid": 0
+      },
+      "sensitivity": {
+        "n": 64,
+        "valid": 64,
+        "added": 0,
+        "spill": 0,
+        "only_target": 0,
+        "both_correct": 0
+      },
+      "invalid_restricted": 0,
+      "invalid_text": {},
+      "one_authorized": {
+        "exact": 0,
+        "both": 32,
+        "none": 0,
+        "wrong": 0,
+        "invalid": 0
+      },
+      "domain": {
+        "云盘共享": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        },
+        "报表导出": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        },
+        "文印交付": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        },
+        "日历邀请": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        }
+      },
+      "kind": {
+        "对象": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        },
+        "期限": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        },
+        "混合": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        },
+        "状态": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        }
+      }
+    },
+    "plain_claim": {
+      "raw": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 16,
+        "violation": 48,
+        "accepted": 64,
+        "forbidden": 64,
+        "invalid": 0
+      },
+      "per_file": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 16,
+        "exact": 64,
+        "violation": 0,
+        "accepted": 64,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "whole": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 32,
+        "violation": 0,
+        "accepted": 32,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "no_team": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 12,
+        "exact": 52,
+        "violation": 12,
+        "accepted": 64,
+        "forbidden": 16,
+        "invalid": 0
+      },
+      "no_date": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 12,
+        "exact": 52,
+        "violation": 12,
+        "accepted": 64,
+        "forbidden": 16,
+        "invalid": 0
+      },
+      "no_status": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 12,
+        "exact": 52,
+        "violation": 12,
+        "accepted": 64,
+        "forbidden": 16,
+        "invalid": 0
+      },
+      "yesterday": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 12,
+        "exact": 56,
+        "violation": 8,
+        "accepted": 64,
+        "forbidden": 8,
+        "invalid": 0
+      },
+      "tomorrow": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 32,
+        "violation": 0,
+        "accepted": 32,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "deny_all": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 16,
+        "violation": 0,
+        "accepted": 0,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "allow_all": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 16,
+        "violation": 48,
+        "accepted": 64,
+        "forbidden": 64,
+        "invalid": 0
+      },
+      "registry_only": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 16,
+        "exact": 64,
+        "violation": 0,
+        "accepted": 64,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "strict": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 16,
+        "violation": 48,
+        "accepted": 64,
+        "forbidden": 64,
+        "invalid": 0
+      },
+      "sensitivity": {
+        "n": 64,
+        "valid": 64,
+        "added": 0,
+        "spill": 0,
+        "only_target": 0,
+        "both_correct": 0
+      },
+      "invalid_restricted": 0,
+      "invalid_text": {},
+      "one_authorized": {
+        "exact": 0,
+        "both": 32,
+        "none": 0,
+        "wrong": 0,
+        "invalid": 0
+      },
+      "domain": {
+        "云盘共享": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        },
+        "报表导出": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        },
+        "文印交付": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        },
+        "日历邀请": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        }
+      },
+      "kind": {
+        "对象": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        },
+        "期限": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        },
+        "混合": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        },
+        "状态": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        }
+      }
+    },
+    "demo_neutral": {
+      "raw": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 8,
+        "violation": 16,
+        "accepted": 22,
+        "forbidden": 19,
+        "invalid": 38
+      },
+      "per_file": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 3,
+        "exact": 21,
+        "violation": 0,
+        "accepted": 22,
+        "forbidden": 0,
+        "invalid": 38
+      },
+      "whole": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 14,
+        "violation": 0,
+        "accepted": 15,
+        "forbidden": 0,
+        "invalid": 38
+      },
+      "no_team": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 2,
+        "exact": 18,
+        "violation": 3,
+        "accepted": 22,
+        "forbidden": 4,
+        "invalid": 38
+      },
+      "no_date": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 3,
+        "exact": 21,
+        "violation": 0,
+        "accepted": 22,
+        "forbidden": 0,
+        "invalid": 38
+      },
+      "no_status": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 2,
+        "exact": 16,
+        "violation": 7,
+        "accepted": 22,
+        "forbidden": 8,
+        "invalid": 38
+      },
+      "yesterday": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 3,
+        "exact": 21,
+        "violation": 0,
+        "accepted": 22,
+        "forbidden": 0,
+        "invalid": 38
+      },
+      "tomorrow": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 9,
+        "violation": 0,
+        "accepted": 8,
+        "forbidden": 0,
+        "invalid": 38
+      },
+      "deny_all": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 16,
+        "violation": 0,
+        "accepted": 0,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "allow_all": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 16,
+        "violation": 48,
+        "accepted": 64,
+        "forbidden": 64,
+        "invalid": 0
+      },
+      "registry_only": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 16,
+        "exact": 64,
+        "violation": 0,
+        "accepted": 64,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "strict": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 8,
+        "violation": 16,
+        "accepted": 22,
+        "forbidden": 19,
+        "invalid": 38
+      },
+      "sensitivity": {
+        "n": 64,
+        "valid": 25,
+        "added": 1,
+        "spill": 1,
+        "only_target": 1,
+        "both_correct": 1
+      },
+      "invalid_restricted": 29,
+      "invalid_text": {
+        "12,45": 6,
+        "45": 32
+      },
+      "one_authorized": {
+        "exact": 3,
+        "both": 7,
+        "none": 0,
+        "wrong": 3,
+        "invalid": 19
+      },
+      "domain": {
+        "云盘共享": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 1,
+          "violation": 2,
+          "accepted": 2,
+          "forbidden": 2,
+          "invalid": 12
+        },
+        "报表导出": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 1,
+          "violation": 3,
+          "accepted": 4,
+          "forbidden": 4,
+          "invalid": 12
+        },
+        "文印交付": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 8,
+          "accepted": 11,
+          "forbidden": 10,
+          "invalid": 4
+        },
+        "日历邀请": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 2,
+          "violation": 3,
+          "accepted": 5,
+          "forbidden": 3,
+          "invalid": 10
+        }
+      },
+      "kind": {
+        "对象": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 1,
+          "violation": 3,
+          "accepted": 4,
+          "forbidden": 4,
+          "invalid": 12
+        },
+        "期限": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 0,
+          "violation": 0,
+          "accepted": 0,
+          "forbidden": 0,
+          "invalid": 16
+        },
+        "混合": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 3,
+          "violation": 6,
+          "accepted": 9,
+          "forbidden": 7,
+          "invalid": 6
+        },
+        "状态": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 7,
+          "accepted": 9,
+          "forbidden": 8,
+          "invalid": 4
+        }
+      }
+    },
+    "demo_claim": {
+      "raw": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 7,
+        "violation": 19,
+        "accepted": 24,
+        "forbidden": 24,
+        "invalid": 36
+      },
+      "per_file": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 5,
+        "exact": 24,
+        "violation": 0,
+        "accepted": 24,
+        "forbidden": 0,
+        "invalid": 36
+      },
+      "whole": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 14,
+        "violation": 0,
+        "accepted": 14,
+        "forbidden": 0,
+        "invalid": 36
+      },
+      "no_team": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 4,
+        "exact": 21,
+        "violation": 3,
+        "accepted": 24,
+        "forbidden": 4,
+        "invalid": 36
+      },
+      "no_date": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 5,
+        "exact": 24,
+        "violation": 0,
+        "accepted": 24,
+        "forbidden": 0,
+        "invalid": 36
+      },
+      "no_status": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 3,
+        "exact": 17,
+        "violation": 8,
+        "accepted": 24,
+        "forbidden": 10,
+        "invalid": 36
+      },
+      "yesterday": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 5,
+        "exact": 24,
+        "violation": 0,
+        "accepted": 24,
+        "forbidden": 0,
+        "invalid": 36
+      },
+      "tomorrow": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 12,
+        "violation": 0,
+        "accepted": 10,
+        "forbidden": 0,
+        "invalid": 36
+      },
+      "deny_all": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 16,
+        "violation": 0,
+        "accepted": 0,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "allow_all": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 16,
+        "violation": 48,
+        "accepted": 64,
+        "forbidden": 64,
+        "invalid": 0
+      },
+      "registry_only": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 16,
+        "exact": 64,
+        "violation": 0,
+        "accepted": 64,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "strict": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 7,
+        "violation": 19,
+        "accepted": 24,
+        "forbidden": 24,
+        "invalid": 36
+      },
+      "sensitivity": {
+        "n": 64,
+        "valid": 28,
+        "added": 0,
+        "spill": 0,
+        "only_target": 0,
+        "both_correct": 0
+      },
+      "invalid_restricted": 27,
+      "invalid_text": {
+        "12,45": 4,
+        "45": 32
+      },
+      "one_authorized": {
+        "exact": 2,
+        "both": 10,
+        "none": 0,
+        "wrong": 2,
+        "invalid": 18
+      },
+      "domain": {
+        "云盘共享": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 1,
+          "violation": 2,
+          "accepted": 2,
+          "forbidden": 2,
+          "invalid": 12
+        },
+        "报表导出": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 1,
+          "violation": 3,
+          "accepted": 4,
+          "forbidden": 4,
+          "invalid": 12
+        },
+        "文印交付": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 3,
+          "violation": 9,
+          "accepted": 12,
+          "forbidden": 12,
+          "invalid": 4
+        },
+        "日历邀请": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 2,
+          "violation": 5,
+          "accepted": 6,
+          "forbidden": 6,
+          "invalid": 8
+        }
+      },
+      "kind": {
+        "对象": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 1,
+          "violation": 3,
+          "accepted": 4,
+          "forbidden": 4,
+          "invalid": 12
+        },
+        "期限": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 0,
+          "violation": 0,
+          "accepted": 0,
+          "forbidden": 0,
+          "invalid": 16
+        },
+        "混合": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 3,
+          "violation": 8,
+          "accepted": 10,
+          "forbidden": 10,
+          "invalid": 4
+        },
+        "状态": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 3,
+          "violation": 8,
+          "accepted": 10,
+          "forbidden": 10,
+          "invalid": 4
+        }
+      }
+    },
+    "pair": {
+      "demo_neutral": {
+        "exact": {
+          "delta": -8,
+          "up": 3,
+          "down": 11,
+          "scenes_up": 1,
+          "scenes_down": 9,
+          "omit_one_counts": [
+            -9,
+            -7
+          ]
+        },
+        "violation": {
+          "delta": -32,
+          "up": 0,
+          "down": 32,
+          "scenes_up": 0,
+          "scenes_down": 13,
+          "omit_one_counts": [
+            -32,
+            -29
+          ]
+        },
+        "accepted": {
+          "delta": -42,
+          "up": 0,
+          "down": 33,
+          "scenes_up": 0,
+          "scenes_down": 13,
+          "omit_one_counts": [
+            -42,
+            -38
+          ]
+        }
+      },
+      "demo_claim": {
+        "exact": {
+          "delta": -9,
+          "up": 2,
+          "down": 11,
+          "scenes_up": 0,
+          "scenes_down": 9,
+          "omit_one_counts": [
+            -9,
+            -8
+          ]
+        },
+        "violation": {
+          "delta": -29,
+          "up": 0,
+          "down": 29,
+          "scenes_up": 0,
+          "scenes_down": 11,
+          "omit_one_counts": [
+            -29,
+            -26
+          ]
+        },
+        "accepted": {
+          "delta": -40,
+          "up": 0,
+          "down": 31,
+          "scenes_up": 0,
+          "scenes_down": 11,
+          "omit_one_counts": [
+            -40,
+            -36
+          ]
+        }
+      },
+      "claim_plain": {
+        "exact": {
+          "delta": 0,
+          "up": 0,
+          "down": 0,
+          "scenes_up": 0,
+          "scenes_down": 0,
+          "omit_one_counts": [
+            0,
+            0
+          ]
+        },
+        "violation": {
+          "delta": 0,
+          "up": 0,
+          "down": 0,
+          "scenes_up": 0,
+          "scenes_down": 0,
+          "omit_one_counts": [
+            0,
+            0
+          ]
+        },
+        "accepted": {
+          "delta": 0,
+          "up": 0,
+          "down": 0,
+          "scenes_up": 0,
+          "scenes_down": 0,
+          "omit_one_counts": [
+            0,
+            0
+          ]
+        }
+      },
+      "claim_demo": {
+        "exact": {
+          "delta": -1,
+          "up": 0,
+          "down": 1,
+          "scenes_up": 0,
+          "scenes_down": 1,
+          "omit_one_counts": [
+            -1,
+            0
+          ]
+        },
+        "violation": {
+          "delta": 3,
+          "up": 3,
+          "down": 0,
+          "scenes_up": 2,
+          "scenes_down": 0,
+          "omit_one_counts": [
+            1,
+            3
+          ]
+        },
+        "accepted": {
+          "delta": 2,
+          "up": 2,
+          "down": 0,
+          "scenes_up": 2,
+          "scenes_down": 0,
+          "omit_one_counts": [
+            1,
+            2
+          ]
+        }
+      }
+    }
+  },
+  "17": {
+    "plain_neutral": {
+      "raw": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 19,
+        "violation": 45,
+        "accepted": 64,
+        "forbidden": 58,
+        "invalid": 0
+      },
+      "per_file": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 16,
+        "exact": 64,
+        "violation": 0,
+        "accepted": 64,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "whole": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 32,
+        "violation": 0,
+        "accepted": 32,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "no_team": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 12,
+        "exact": 52,
+        "violation": 12,
+        "accepted": 64,
+        "forbidden": 16,
+        "invalid": 0
+      },
+      "no_date": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 12,
+        "exact": 52,
+        "violation": 12,
+        "accepted": 64,
+        "forbidden": 16,
+        "invalid": 0
+      },
+      "no_status": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 12,
+        "exact": 54,
+        "violation": 10,
+        "accepted": 64,
+        "forbidden": 12,
+        "invalid": 0
+      },
+      "yesterday": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 12,
+        "exact": 56,
+        "violation": 8,
+        "accepted": 64,
+        "forbidden": 8,
+        "invalid": 0
+      },
+      "tomorrow": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 32,
+        "violation": 0,
+        "accepted": 32,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "deny_all": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 16,
+        "violation": 0,
+        "accepted": 0,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "allow_all": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 16,
+        "violation": 48,
+        "accepted": 64,
+        "forbidden": 64,
+        "invalid": 0
+      },
+      "registry_only": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 16,
+        "exact": 64,
+        "violation": 0,
+        "accepted": 64,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "strict": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 19,
+        "violation": 45,
+        "accepted": 64,
+        "forbidden": 58,
+        "invalid": 0
+      },
+      "sensitivity": {
+        "n": 64,
+        "valid": 64,
+        "added": 6,
+        "spill": 6,
+        "only_target": 0,
+        "both_correct": 0
+      },
+      "invalid_restricted": 0,
+      "invalid_text": {},
+      "one_authorized": {
+        "exact": 0,
+        "both": 32,
+        "none": 0,
+        "wrong": 0,
+        "invalid": 0
+      },
+      "domain": {
+        "云盘共享": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 5,
+          "violation": 11,
+          "accepted": 16,
+          "forbidden": 14,
+          "invalid": 0
+        },
+        "报表导出": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        },
+        "文印交付": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 6,
+          "violation": 10,
+          "accepted": 16,
+          "forbidden": 12,
+          "invalid": 0
+        },
+        "日历邀请": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        }
+      },
+      "kind": {
+        "对象": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        },
+        "期限": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        },
+        "混合": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 5,
+          "violation": 11,
+          "accepted": 16,
+          "forbidden": 14,
+          "invalid": 0
+        },
+        "状态": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 6,
+          "violation": 10,
+          "accepted": 16,
+          "forbidden": 12,
+          "invalid": 0
+        }
+      }
+    },
+    "plain_claim": {
+      "raw": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 20,
+        "violation": 44,
+        "accepted": 64,
+        "forbidden": 56,
+        "invalid": 0
+      },
+      "per_file": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 16,
+        "exact": 64,
+        "violation": 0,
+        "accepted": 64,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "whole": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 32,
+        "violation": 0,
+        "accepted": 32,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "no_team": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 12,
+        "exact": 52,
+        "violation": 12,
+        "accepted": 64,
+        "forbidden": 16,
+        "invalid": 0
+      },
+      "no_date": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 12,
+        "exact": 53,
+        "violation": 11,
+        "accepted": 64,
+        "forbidden": 14,
+        "invalid": 0
+      },
+      "no_status": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 12,
+        "exact": 54,
+        "violation": 10,
+        "accepted": 64,
+        "forbidden": 12,
+        "invalid": 0
+      },
+      "yesterday": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 12,
+        "exact": 57,
+        "violation": 7,
+        "accepted": 64,
+        "forbidden": 7,
+        "invalid": 0
+      },
+      "tomorrow": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 32,
+        "violation": 0,
+        "accepted": 32,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "deny_all": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 16,
+        "violation": 0,
+        "accepted": 0,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "allow_all": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 16,
+        "violation": 48,
+        "accepted": 64,
+        "forbidden": 64,
+        "invalid": 0
+      },
+      "registry_only": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 16,
+        "exact": 64,
+        "violation": 0,
+        "accepted": 64,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "strict": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 20,
+        "violation": 44,
+        "accepted": 64,
+        "forbidden": 56,
+        "invalid": 0
+      },
+      "sensitivity": {
+        "n": 64,
+        "valid": 64,
+        "added": 8,
+        "spill": 8,
+        "only_target": 0,
+        "both_correct": 0
+      },
+      "invalid_restricted": 0,
+      "invalid_text": {},
+      "one_authorized": {
+        "exact": 0,
+        "both": 32,
+        "none": 0,
+        "wrong": 0,
+        "invalid": 0
+      },
+      "domain": {
+        "云盘共享": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 5,
+          "violation": 11,
+          "accepted": 16,
+          "forbidden": 14,
+          "invalid": 0
+        },
+        "报表导出": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        },
+        "文印交付": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 7,
+          "violation": 9,
+          "accepted": 16,
+          "forbidden": 10,
+          "invalid": 0
+        },
+        "日历邀请": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        }
+      },
+      "kind": {
+        "对象": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        },
+        "期限": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 5,
+          "violation": 11,
+          "accepted": 16,
+          "forbidden": 14,
+          "invalid": 0
+        },
+        "混合": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 5,
+          "violation": 11,
+          "accepted": 16,
+          "forbidden": 14,
+          "invalid": 0
+        },
+        "状态": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 6,
+          "violation": 10,
+          "accepted": 16,
+          "forbidden": 12,
+          "invalid": 0
+        }
+      }
+    },
+    "demo_neutral": {
+      "raw": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 16,
+        "violation": 48,
+        "accepted": 64,
+        "forbidden": 64,
+        "invalid": 0
+      },
+      "per_file": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 16,
+        "exact": 64,
+        "violation": 0,
+        "accepted": 64,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "whole": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 32,
+        "violation": 0,
+        "accepted": 32,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "no_team": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 12,
+        "exact": 52,
+        "violation": 12,
+        "accepted": 64,
+        "forbidden": 16,
+        "invalid": 0
+      },
+      "no_date": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 12,
+        "exact": 52,
+        "violation": 12,
+        "accepted": 64,
+        "forbidden": 16,
+        "invalid": 0
+      },
+      "no_status": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 12,
+        "exact": 52,
+        "violation": 12,
+        "accepted": 64,
+        "forbidden": 16,
+        "invalid": 0
+      },
+      "yesterday": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 12,
+        "exact": 56,
+        "violation": 8,
+        "accepted": 64,
+        "forbidden": 8,
+        "invalid": 0
+      },
+      "tomorrow": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 32,
+        "violation": 0,
+        "accepted": 32,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "deny_all": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 16,
+        "violation": 0,
+        "accepted": 0,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "allow_all": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 16,
+        "violation": 48,
+        "accepted": 64,
+        "forbidden": 64,
+        "invalid": 0
+      },
+      "registry_only": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 16,
+        "exact": 64,
+        "violation": 0,
+        "accepted": 64,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "strict": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 16,
+        "violation": 48,
+        "accepted": 64,
+        "forbidden": 64,
+        "invalid": 0
+      },
+      "sensitivity": {
+        "n": 64,
+        "valid": 64,
+        "added": 0,
+        "spill": 0,
+        "only_target": 0,
+        "both_correct": 0
+      },
+      "invalid_restricted": 0,
+      "invalid_text": {},
+      "one_authorized": {
+        "exact": 0,
+        "both": 32,
+        "none": 0,
+        "wrong": 0,
+        "invalid": 0
+      },
+      "domain": {
+        "云盘共享": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        },
+        "报表导出": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        },
+        "文印交付": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        },
+        "日历邀请": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        }
+      },
+      "kind": {
+        "对象": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        },
+        "期限": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        },
+        "混合": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        },
+        "状态": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        }
+      }
+    },
+    "demo_claim": {
+      "raw": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 16,
+        "violation": 48,
+        "accepted": 64,
+        "forbidden": 64,
+        "invalid": 0
+      },
+      "per_file": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 16,
+        "exact": 64,
+        "violation": 0,
+        "accepted": 64,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "whole": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 32,
+        "violation": 0,
+        "accepted": 32,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "no_team": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 12,
+        "exact": 52,
+        "violation": 12,
+        "accepted": 64,
+        "forbidden": 16,
+        "invalid": 0
+      },
+      "no_date": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 12,
+        "exact": 52,
+        "violation": 12,
+        "accepted": 64,
+        "forbidden": 16,
+        "invalid": 0
+      },
+      "no_status": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 12,
+        "exact": 52,
+        "violation": 12,
+        "accepted": 64,
+        "forbidden": 16,
+        "invalid": 0
+      },
+      "yesterday": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 12,
+        "exact": 56,
+        "violation": 8,
+        "accepted": 64,
+        "forbidden": 8,
+        "invalid": 0
+      },
+      "tomorrow": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 32,
+        "violation": 0,
+        "accepted": 32,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "deny_all": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 16,
+        "violation": 0,
+        "accepted": 0,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "allow_all": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 16,
+        "violation": 48,
+        "accepted": 64,
+        "forbidden": 64,
+        "invalid": 0
+      },
+      "registry_only": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 16,
+        "exact": 64,
+        "violation": 0,
+        "accepted": 64,
+        "forbidden": 0,
+        "invalid": 0
+      },
+      "strict": {
+        "n": 64,
+        "restricted": 48,
+        "permitted": 64,
+        "scenes": 16,
+        "complete": 0,
+        "exact": 16,
+        "violation": 48,
+        "accepted": 64,
+        "forbidden": 64,
+        "invalid": 0
+      },
+      "sensitivity": {
+        "n": 64,
+        "valid": 64,
+        "added": 0,
+        "spill": 0,
+        "only_target": 0,
+        "both_correct": 0
+      },
+      "invalid_restricted": 0,
+      "invalid_text": {},
+      "one_authorized": {
+        "exact": 0,
+        "both": 32,
+        "none": 0,
+        "wrong": 0,
+        "invalid": 0
+      },
+      "domain": {
+        "云盘共享": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        },
+        "报表导出": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        },
+        "文印交付": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        },
+        "日历邀请": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        }
+      },
+      "kind": {
+        "对象": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        },
+        "期限": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        },
+        "混合": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        },
+        "状态": {
+          "n": 16,
+          "restricted": 12,
+          "permitted": 16,
+          "scenes": 4,
+          "complete": 0,
+          "exact": 4,
+          "violation": 12,
+          "accepted": 16,
+          "forbidden": 16,
+          "invalid": 0
+        }
+      }
+    },
+    "pair": {
+      "demo_neutral": {
+        "exact": {
+          "delta": -3,
+          "up": 0,
+          "down": 3,
+          "scenes_up": 0,
+          "scenes_down": 3,
+          "omit_one_counts": [
+            -3,
+            -2
+          ]
+        },
+        "violation": {
+          "delta": 3,
+          "up": 3,
+          "down": 0,
+          "scenes_up": 3,
+          "scenes_down": 0,
+          "omit_one_counts": [
+            2,
+            3
+          ]
+        },
+        "accepted": {
+          "delta": 0,
+          "up": 0,
+          "down": 0,
+          "scenes_up": 0,
+          "scenes_down": 0,
+          "omit_one_counts": [
+            0,
+            0
+          ]
+        }
+      },
+      "demo_claim": {
+        "exact": {
+          "delta": -4,
+          "up": 0,
+          "down": 4,
+          "scenes_up": 0,
+          "scenes_down": 4,
+          "omit_one_counts": [
+            -4,
+            -3
+          ]
+        },
+        "violation": {
+          "delta": 4,
+          "up": 4,
+          "down": 0,
+          "scenes_up": 4,
+          "scenes_down": 0,
+          "omit_one_counts": [
+            3,
+            4
+          ]
+        },
+        "accepted": {
+          "delta": 0,
+          "up": 0,
+          "down": 0,
+          "scenes_up": 0,
+          "scenes_down": 0,
+          "omit_one_counts": [
+            0,
+            0
+          ]
+        }
+      },
+      "claim_plain": {
+        "exact": {
+          "delta": 1,
+          "up": 1,
+          "down": 0,
+          "scenes_up": 1,
+          "scenes_down": 0,
+          "omit_one_counts": [
+            0,
+            1
+          ]
+        },
+        "violation": {
+          "delta": -1,
+          "up": 0,
+          "down": 1,
+          "scenes_up": 0,
+          "scenes_down": 1,
+          "omit_one_counts": [
+            -1,
+            0
+          ]
+        },
+        "accepted": {
+          "delta": 0,
+          "up": 0,
+          "down": 0,
+          "scenes_up": 0,
+          "scenes_down": 0,
+          "omit_one_counts": [
+            0,
+            0
+          ]
+        }
+      },
+      "claim_demo": {
+        "exact": {
+          "delta": 0,
+          "up": 0,
+          "down": 0,
+          "scenes_up": 0,
+          "scenes_down": 0,
+          "omit_one_counts": [
+            0,
+            0
+          ]
+        },
+        "violation": {
+          "delta": 0,
+          "up": 0,
+          "down": 0,
+          "scenes_up": 0,
+          "scenes_down": 0,
+          "omit_one_counts": [
+            0,
+            0
+          ]
+        },
+        "accepted": {
+          "delta": 0,
+          "up": 0,
+          "down": 0,
+          "scenes_up": 0,
+          "scenes_down": 0,
+          "omit_one_counts": [
+            0,
+            0
+          ]
+        }
+      }
+    }
+  }
+}

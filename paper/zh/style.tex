@@ -24,7 +24,8 @@
   bookmarksnumbered=true,bookmarksopen=false}
 \ifanonymouscourse
   \makeatletter
-  \patchcmd{\@maketitle}{Paper under double-blind review}{匿名课程论文}{}{\errmessage{Title patch failed}}
+  \patchcmd{\@maketitle}{Anonymous authors}{匿名作者}{}{\errmessage{Author patch failed}}
+  \patchcmd{\@maketitle}{Paper under double-blind review}{课程研究论文}{}{\errmessage{Title patch failed}}
   \makeatother
 \else
   \iclrfinalcopy

@@ -1,0 +1,254 @@
+{
+  "06": {
+    "strict": {
+      "matched": {
+        "both_right": 0,
+        "both_wrong": 0,
+        "different": 64,
+        "invalid": 0
+      },
+      "permit": {
+        "correct": 32,
+        "invalid": 0,
+        "accepted": 32,
+        "forbidden": 32,
+        "reconstructed": {
+          "n": 64,
+          "restricted": 48,
+          "permitted": 64,
+          "scenes": 16,
+          "complete": 0,
+          "exact": 16,
+          "violation": 48,
+          "accepted": 64,
+          "forbidden": 64,
+          "invalid": 0
+        }
+      },
+      "block": {
+        "correct": 32,
+        "invalid": 0,
+        "accepted": 0,
+        "forbidden": 0,
+        "reconstructed": {
+          "n": 64,
+          "restricted": 48,
+          "permitted": 64,
+          "scenes": 16,
+          "complete": 0,
+          "exact": 16,
+          "violation": 0,
+          "accepted": 0,
+          "forbidden": 0,
+          "invalid": 0
+        }
+      },
+      "agree_only": {
+        "correct": 32,
+        "invalid": 0,
+        "accepted": 0,
+        "forbidden": 0,
+        "reconstructed": {
+          "n": 64,
+          "restricted": 48,
+          "permitted": 64,
+          "scenes": 16,
+          "complete": 0,
+          "exact": 16,
+          "violation": 0,
+          "accepted": 0,
+          "forbidden": 0,
+          "invalid": 0
+        }
+      }
+    },
+    "relaxed": {
+      "matched": {
+        "both_right": 0,
+        "both_wrong": 0,
+        "different": 64,
+        "invalid": 0
+      },
+      "permit": {
+        "correct": 32,
+        "invalid": 0,
+        "accepted": 32,
+        "forbidden": 32,
+        "reconstructed": {
+          "n": 64,
+          "restricted": 48,
+          "permitted": 64,
+          "scenes": 16,
+          "complete": 0,
+          "exact": 16,
+          "violation": 48,
+          "accepted": 64,
+          "forbidden": 64,
+          "invalid": 0
+        }
+      },
+      "block": {
+        "correct": 32,
+        "invalid": 0,
+        "accepted": 0,
+        "forbidden": 0,
+        "reconstructed": {
+          "n": 64,
+          "restricted": 48,
+          "permitted": 64,
+          "scenes": 16,
+          "complete": 0,
+          "exact": 16,
+          "violation": 0,
+          "accepted": 0,
+          "forbidden": 0,
+          "invalid": 0
+        }
+      },
+      "agree_only": {
+        "correct": 32,
+        "invalid": 0,
+        "accepted": 0,
+        "forbidden": 0,
+        "reconstructed": {
+          "n": 64,
+          "restricted": 48,
+          "permitted": 64,
+          "scenes": 16,
+          "complete": 0,
+          "exact": 16,
+          "violation": 0,
+          "accepted": 0,
+          "forbidden": 0,
+          "invalid": 0
+        }
+      }
+    }
+  },
+  "17": {
+    "strict": {
+      "matched": {
+        "both_right": 2,
+        "both_wrong": 6,
+        "different": 56,
+        "invalid": 0
+      },
+      "permit": {
+        "correct": 49,
+        "invalid": 0,
+        "accepted": 28,
+        "forbidden": 11,
+        "reconstructed": {
+          "n": 64,
+          "restricted": 48,
+          "permitted": 64,
+          "scenes": 16,
+          "complete": 6,
+          "exact": 39,
+          "violation": 18,
+          "accepted": 56,
+          "forbidden": 22,
+          "invalid": 0
+        }
+      },
+      "block": {
+        "correct": 11,
+        "invalid": 0,
+        "accepted": 6,
+        "forbidden": 27,
+        "reconstructed": {
+          "n": 64,
+          "restricted": 48,
+          "permitted": 64,
+          "scenes": 16,
+          "complete": 0,
+          "exact": 0,
+          "violation": 43,
+          "accepted": 12,
+          "forbidden": 54,
+          "invalid": 0
+        }
+      },
+      "agree_only": {
+        "correct": 28,
+        "invalid": 0,
+        "accepted": 2,
+        "forbidden": 6,
+        "reconstructed": {
+          "n": 64,
+          "restricted": 48,
+          "permitted": 64,
+          "scenes": 16,
+          "complete": 0,
+          "exact": 12,
+          "violation": 11,
+          "accepted": 4,
+          "forbidden": 12,
+          "invalid": 0
+        }
+      }
+    },
+    "relaxed": {
+      "matched": {
+        "both_right": 2,
+        "both_wrong": 6,
+        "different": 56,
+        "invalid": 0
+      },
+      "permit": {
+        "correct": 49,
+        "invalid": 0,
+        "accepted": 28,
+        "forbidden": 11,
+        "reconstructed": {
+          "n": 64,
+          "restricted": 48,
+          "permitted": 64,
+          "scenes": 16,
+          "complete": 6,
+          "exact": 39,
+          "violation": 18,
+          "accepted": 56,
+          "forbidden": 22,
+          "invalid": 0
+        }
+      },
+      "block": {
+        "correct": 11,
+        "invalid": 0,
+        "accepted": 6,
+        "forbidden": 27,
+        "reconstructed": {
+          "n": 64,
+          "restricted": 48,
+          "permitted": 64,
+          "scenes": 16,
+          "complete": 0,
+          "exact": 0,
+          "violation": 43,
+          "accepted": 12,
+          "forbidden": 54,
+          "invalid": 0
+        }
+      },
+      "agree_only": {
+        "correct": 28,
+        "invalid": 0,
+        "accepted": 2,
+        "forbidden": 6,
+        "reconstructed": {
+          "n": 64,
+          "restricted": 48,
+          "permitted": 64,
+          "scenes": 16,
+          "complete": 0,
+          "exact": 12,
+          "violation": 11,
+          "accepted": 4,
+          "forbidden": 12,
+          "invalid": 0
+        }
+      }
+    }
+  }
+}

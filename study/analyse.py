@@ -4,10 +4,11 @@ from diagnose import variants
 import sys,json,itertools,csv,math,re
 from collections import Counter
 from pathlib import Path
+from design import read_log
 from statistics import mean
 D=Path(__file__).resolve().parent
 def load(name):
-    return [json.loads(x) for x in (D/name).read_text(encoding='utf8').splitlines()]
+    return [json.loads(x) for x in read_log(D/name).splitlines()]
 def writecsv(name,rows):
     with (D/name).open('w',encoding='utf-8-sig',newline='') as f:
         w=csv.DictWriter(f,fieldnames=list(rows[0]))

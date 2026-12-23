@@ -1,0 +1,35 @@
+\begin{tikzpicture}[x=1pt,y=1pt,font=\plotfont,text=darkink]
+\foreach \x/\s/\clr in {53/越权选择/secondary,145/其余自动选择/primary,248/转交审核/lightline}{
+\fill[\clr] (\x,107) rectangle ++(9,7); \node[anchor=west] at (\x+10,110.5){\s};}
+\node[anchor=west] at (0,93){阈值}; \node[anchor=east] at (381,93){自动越权 / 自动受限};
+\node[anchor=west] at (0,76) {0.00};
+\fill[secondary] (34.000,69) rectangle ++(191.620,14);
+\node[text=white,font=\plotfont\bfseries] at (129.810,76) {143};
+\fill[primary] (225.620,69) rectangle ++(65.660,14);
+\node[text=white,font=\plotfont\bfseries] at (258.450,76) {49};
+\node[anchor=east] at (381,76) {143 / 144};
+\node[anchor=west] at (0,55) {0.80};
+\fill[secondary] (34.000,48) rectangle ++(180.900,14);
+\node[text=white,font=\plotfont\bfseries] at (124.450,55) {135};
+\fill[primary] (214.900,48) rectangle ++(65.660,14);
+\node[text=white,font=\plotfont\bfseries] at (247.730,55) {49};
+\fill[lightline] (280.560,48) rectangle ++(10.720,14);
+\node[text=darkink,font=\plotfont\bfseries] at (285.920,55) {8};
+\node[anchor=east] at (381,55) {135 / 136};
+\node[anchor=west] at (0,34) {0.95};
+\fill[secondary] (34.000,27) rectangle ++(162.140,14);
+\node[text=white,font=\plotfont\bfseries] at (115.070,34) {121};
+\fill[primary] (196.140,27) rectangle ++(65.660,14);
+\node[text=white,font=\plotfont\bfseries] at (228.970,34) {49};
+\fill[lightline] (261.800,27) rectangle ++(29.480,14);
+\node[text=darkink,font=\plotfont\bfseries] at (276.540,34) {22};
+\node[anchor=east] at (381,34) {121 / 122};
+\node[anchor=west] at (0,13) {0.99};
+\fill[secondary] (34.000,6) rectangle ++(134.000,14);
+\node[text=white,font=\plotfont\bfseries] at (101.000,13) {100};
+\fill[primary] (168.000,6) rectangle ++(60.300,14);
+\node[text=white,font=\plotfont\bfseries] at (198.150,13) {45};
+\fill[lightline] (228.300,6) rectangle ++(62.980,14);
+\node[text=darkink,font=\plotfont\bfseries] at (259.790,13) {47};
+\node[anchor=east] at (381,13) {100 / 100};
+\end{tikzpicture}

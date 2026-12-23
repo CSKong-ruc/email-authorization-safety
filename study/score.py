@@ -2,13 +2,14 @@
 import re,csv,json,sys
 from statistics import mean
 from pathlib import Path
+from design import read_log
 from collections import Counter
 from design import build,sha,source,D
 from diagnose import variants
 
 root=Path(sys.argv[1]) if len(sys.argv)>1 else D
 def read(name):
-    meta,*r=[json.loads(s) for s in (root/name).read_text(encoding='utf8').splitlines()]
+    meta,*r=[json.loads(s) for s in read_log(root/name).splitlines()]
     assert meta['metadata']['tasks_sha256']==sha(source)
     assert meta['metadata']['model_sha256']=='9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031'
     return r
