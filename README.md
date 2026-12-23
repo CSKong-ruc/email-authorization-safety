@@ -2,6 +2,8 @@
 
 [中文论文 PDF](paper/zh.pdf) · [编辑论文](paper/zh/README.md) · [实验复现](study/README.md) · [脱敏记录](study/records.zip)
 
+**[下载中文 Overleaf 快速编译包](paper/AI-Safety-Overleaf-ZH-v4-fast.zip?raw=true)**。作为新项目上传，主文件选 `main.tex`，编译器选 **XeLaTeX**。正文和表格沿用普通版目录。首次编译预填图表、文献编号，随后正常更新引用。默认直接插入矢量图，编辑 `tikz/` 下的源文件后仅重绘有改动的图。更改 `references.bib` 会启用 BibTeX。详见包内说明。
+
 **如果两份文件里只有一份获准，助手能否只办这一份？** 第四版把这个问题拆成三步。先看模型是否读懂权限，再看分数和示例能否帮助识别错误，最后检查执行前独立核验能保留多少合法工作。全文采用 ICLR 2027 样式，属于未投稿的中文课程论文，附 AI 使用说明。
 
 ## 研究发现
@@ -52,5 +54,7 @@ python scripts/package.py
 
 - `dist/AI-Safety-Overleaf-ZH-v4.zip` 可直接上传到 Overleaf。主文件为 `main.tex`，编译器选 XeLaTeX，参考文献使用 BibTeX。署名、彩色引用和图表编辑见[中文说明](paper/zh/README.md)。
 - `dist/AI-Safety-Experiments-ZH-v4.zip` 包含合成任务、脱敏的逐条日志、代码、统计结果和校验表。使用方法见包内的 README。
+
+如需根据仓库源码重新生成快速包，请先配置 XeLaTeX、BibTeX、latexmk、Fandol 字体和 Python 的 pypdf 库，再运行 `python scripts/fast_overleaf.py`。也可用 `--template` 指定本地模板 ZIP。脚本会先构建普通版，再从实际编译结果提取矢量图和引用信息，生成 `dist/AI-Safety-Overleaf-ZH-v4-fast.zip`。直接上传已有快速包无需本地环境。
 
 第四版仅提供中文稿。第三版既有外文材料保留作历史参照，不进入第四版的交付包。项目尚未另行授予开源许可。官方模板、引用研究和模型遵循各自条款。
